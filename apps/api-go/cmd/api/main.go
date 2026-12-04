@@ -15,6 +15,9 @@ import (
 )
 
 func main() {
+	// For a checkout. A host sets its variables itself and has no such file.
+	loadEnvFile(".env")
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "3001"

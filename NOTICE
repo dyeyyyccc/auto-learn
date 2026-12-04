@@ -25,5 +25,5 @@ terms, which is why it can sit under this product rather than an API key.
 
 Full licence: https://wordnet.princeton.edu/license-and-commercial-use
 
-Reached through `wordpos` (MIT), which reads the database shipped by
-`wordnet-db` and builds a secondary index over it at install time.
+The database files are the ones the `wordnet-db` npm package (MIT) ships,
+downloaded at build time and read directly by the API.

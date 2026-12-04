@@ -195,7 +195,7 @@ TOTAL_MINUTES=43
 
 # Secrets land beside the app that reads them, which is also where a local run
 # picks them up — so a second run of this wizard offers what the first captured.
-ENV_FILE="apps/api/.env"
+ENV_FILE="apps/api-go/.env"
 
 banner "auto-learn — deploy"
 
@@ -293,8 +293,8 @@ step "auto-learn-api        (web service, starter — free instances sleep, and"
 say "                       a sleeping instance zeroes the counters you deployed for)"
 step "auto-learn-sessions   (keyvalue — REDIS_URL is wired in for you)"
 printf '\n'
-say "The first build takes a few minutes. It runs pnpm install, which builds"
-say "the WordNet index the dictionary needs — if that step is skipped, every"
+say "The first build takes a few minutes. It downloads the WordNet files the"
+say "dictionary needs and compiles the API — if the download is skipped, every"
 say "card fails."
 pause "Blueprint applied and building?"
 

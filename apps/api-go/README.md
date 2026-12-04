@@ -1,11 +1,10 @@
 # api-go
 
-The API, ported from TypeScript (`apps/api`, Hono) to Go. Every route is here
-and answers the recorded contract the same way. `apps/api` is still what
-serves: the evals have not been run against this service yet, and nothing has
-been switched over.
+The API. Ported from TypeScript (`apps/api`, Hono), which it replaced: the
+deploy in `render.yaml` and `pnpm dev` both run this.
 
 ```bash
+cp .env.example .env         # add OPENAI_API_KEY
 go run ./cmd/wordnet-fetch   # once: the dictionary's files, 27 MB
 go run ./cmd/api             # http://localhost:3001, or $PORT
 go test ./...
@@ -83,8 +82,12 @@ Not checked yet:
   `pnpm eval --target=http://localhost:3002`; see `evals/README.md`), but
   they have not been run against a real model, which needs a key.
 
-Still to do: that run, compared with `evals/results/baseline.json` and with a
-TypeScript run from the same sitting, then switch the deploy over.
+Both are still worth doing. The switch to this service was made on the
+strength of the recorded contract alone.
+
+`apps/api` is still in the repository and still has two jobs: its tests record
+the contract this service is held to, and the evals import its prompts.
+Deleting it means moving both first.
 
 `OPENAI_BASE_URL` moves the OpenAI calls to another address, as it does for
 the TypeScript API's SDK.

@@ -16,6 +16,11 @@ on:
       repeat:
         description: 'Runs per case. Above 1 measures flakiness, and costs that multiple.'
         default: '1'
+      calls:
+        description: 'Whose model calls to score: the deployed Go API, the TypeScript it was ported from, or both to compare.'
+        type: choice
+        options: [go, typescript, both]
+        default: go
   # The weekly schedule is off, because it can never pass here.
   #
   # It ran every Monday and failed every time, under thirty seconds in, on
@@ -56,7 +61,44 @@ jobs:
       - name: Test the scorers
         run: pnpm --filter @auto-learn/evals test
 
-      - name: Run evals
+      # The Go API makes its own requests from its own copy of the prompts, so
+      # it is scored through a small server that makes the same two calls and
+      # returns the model's output. See evals/README.md.
+      - uses: actions/setup-go@v6
+        if: github.event.inputs.calls != 'typescript'
+        with:
+          go-version-file: apps/api-go/go.mod
+          cache-dependency-path: apps/api-go/go.sum
+
+      - name: Start the Go eval target
+        if: github.event.inputs.calls != 'typescript'
+        working-directory: apps/api-go
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          go build -o /tmp/eval-target ./cmd/eval-target
+          nohup /tmp/eval-target > /tmp/eval-target.log 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -s -o /dev/null http://localhost:3002/; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/eval-target.log
+          exit 1
+
+      - name: Run evals, Go calls
+        if: github.event.inputs.calls != 'typescript'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          pnpm --filter @auto-learn/evals eval \
+            ${{ github.event.inputs.suite == 'both' && ' ' || github.event.inputs.suite }} \
+            --repeat=${{ github.event.inputs.repeat || 1 }} \
+            --target=http://localhost:3002
+
+      # With "both", this runs even when the Go run found regressions: the
+      # comparison is the point.
+      - name: Run evals, TypeScript calls
+        if: ${{ !cancelled() && github.event.inputs.calls != 'go' }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -64,8 +106,6 @@ jobs:
             ${{ github.event.inputs.suite == 'both' && ' ' || github.event.inputs.suite }} \
             --repeat=${{ github.event.inputs.repeat || 1 }}
 
-      # Uploaded whether or not the run regressed: the failure is the reason
-      # you want the outputs, and they are gitignored locally.
       - name: Keep the outputs
         if: always()
         uses: actions/upload-artifact@v5

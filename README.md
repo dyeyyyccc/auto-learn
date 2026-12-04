@@ -28,13 +28,15 @@ does not exist on the client until the teaching does.
 
 ## Running it
 
-Node 20.3 or newer, and pnpm.
+Node 20.3 or newer, pnpm, and Go 1.24 or newer for the API.
 
 ```bash
 pnpm install
-cp apps/api/.env.example apps/api/.env   # add OPENAI_API_KEY
+cp apps/api-go/.env.example apps/api-go/.env   # add OPENAI_API_KEY
 pnpm dev
 ```
+
+The first run downloads the WordNet files the dictionary reads (27 MB, once).
 
 The web app is on http://localhost:3000, the API on http://localhost:3001.
 
@@ -66,7 +68,7 @@ docker run -d --name auto-learn-pg -e POSTGRES_PASSWORD=devpass \
 # In apps/web/.env.local:
 #   DATABASE_URL=postgres://postgres:devpass@127.0.0.1:55432/auto_learn
 #   AUTH_SECRET=$(openssl rand -base64 32)
-#   API_JWT_SECRET=$(openssl rand -base64 32)   # same value in apps/api/.env
+#   API_JWT_SECRET=$(openssl rand -base64 32)   # same value in apps/api-go/.env
 
 pnpm --filter web db:migrate
 ```
@@ -89,7 +91,7 @@ the account page says so before anyone has to work it out.
 
 The API authenticates nobody by itself and holds no user table. When the web app
 needs to make a request as somebody, it mints a five-minute token signed with
-`API_JWT_SECRET`, and `apps/api/src/auth/caller.guard.ts` verifies it. Only
+`API_JWT_SECRET`, and `apps/api-go/internal/auth` verifies it. Only
 `GET /me` asks for one today; every other route is open on purpose, because the
 front door of this product does not need an account.
 
@@ -120,7 +122,9 @@ and a `lesson_completions` table, and is safe to run again.
 |                     |                                                                                                          |
 | ------------------- | -------------------------------------------------------------------------------------------------------- |
 | `apps/web`          | Next.js. The compose box, the review, the card, the bank, sign-in.                                       |
-| `apps/api`          | Hono.   The two model calls, the dictionary, sessions, telemetry.                                        |
+| `apps/api-go`       | Go. The API: the two model calls, the dictionary, sessions, telemetry.                                   |
+| `apps/api`          | The API as it was before the Go port, on Hono. Not deployed. It still records the contract in `contract/` and is what `evals` imports its prompts from. |
+| `contract`          | Every answer the API gives, recorded, and replayed against `apps/api-go` by its tests.                   |
 | `apps/web/db`       | The four tables Auth.js needs, and the script that applies them.                                        |
 | `packages/shared`   | The wire contract and the pure logic both sides need. Zod schemas, span arithmetic, the word-level diff. |
 | `evals`             | Scores the model calls against a committed baseline.                                                     |

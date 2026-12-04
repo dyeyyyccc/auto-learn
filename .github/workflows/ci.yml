@@ -52,8 +52,8 @@ jobs:
       - name: Build
         run: pnpm build
 
-  # The Go port of the API, held to the same recorded contract as apps/api.
-  # See contract/README.md.
+  # The API. Held to the contract recorded from apps/api, the TypeScript
+  # version it replaced. See contract/README.md.
   api-go:
     name: go · vet · test
     runs-on: ubuntu-latest

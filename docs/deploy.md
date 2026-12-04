@@ -14,7 +14,10 @@ The API cannot be serverless. It holds a session between `/propose` writing a
 proposal and `/card` opening one of its gates: `/propose` stores each
 `replacement` server-side and withholds it from the wire, and opening a card is
 what releases it. It also streams both of those routes, holding a response open
-for seconds at a time, and reads a 36MB WordNet database off disk.
+for seconds at a time, and reads a 27 MB WordNet database off disk.
+
+The API is the Go service in `apps/api-go`. It builds to one binary, with no
+Node on the host.
 
 Sessions live in Redis when `REDIS_URL` is set, which `render.yaml` provisions
 and wires — so a card request may land in a process that never saw the
@@ -47,6 +50,13 @@ Health checks hit `/health`, which is exempt from rate limiting. A limited
 health check would eventually take a 429, and the host reads that as
 "unhealthy" and restarts a service that was working.
 
+The build downloads WordNet into `wordnet/` beside the binary and checks it
+against a recorded checksum. If the log's first lines say WordNet is not
+readable, the download did not happen and every word card will answer 502.
+
+Render builds Go services with the latest stable Go and offers no way to pin
+one short of a Docker image. `go.mod` asks for 1.24.
+
 Take the service URL when it comes up.
 
 ## 2. Web → Vercel
@@ -73,7 +83,7 @@ changing it later means rebuilding — not editing an env var and restarting.
 Set `WEB_ORIGIN` to the Vercel URL and let it restart. Until this, the browser's
 requests fail CORS.
 
-`main.ts` allows exactly one origin. Vercel gives every preview deployment its
+The API allows exactly one origin. Vercel gives every preview deployment its
 own URL, so previews will be blocked against the production API. That is
 tolerable — or widen the check to a pattern, knowingly.
 
@@ -181,7 +191,7 @@ measuring a product that is quietly getting thinner.
 
 `/propose` and `/card` each spend a model call, behind no login unless the
 deploy sets `REQUIRE_SIGN_IN=true` (see below). The per-IP limits in
-`common/rate-limit.ts` bound one caller, not a distributed one. Cap the spend
+`apps/api-go/internal/ratelimit` bound one caller, not a distributed one. Cap the spend
 too — OpenAI sets budgets per project, not per key, so give the deploy its own
 project, cap that, and make the key inside it (the steps are under OpenAI
 below). The rate limit protects against a script, the cap protects against
@@ -252,14 +262,15 @@ Vercel function log, not on the page, like the unverified-domain case above.
 ### Render
 
 Create the service by hand (New → Web Service, pointed at the repo), not from
-the blueprint, which would also provision the paid Redis. Leave Root Directory
-empty, as with Vercel. Then:
+the blueprint, which would also provision the paid Redis. Then:
 
 | Setting | Value |
 |---|---|
+| Language | Go |
+| Root Directory | `apps/api-go` |
 | Instance type | Free |
-| Build Command | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @auto-learn/shared build && pnpm --filter api build` |
-| Start Command | `node apps/api/dist/main.js` |
+| Build Command | `go run ./cmd/wordnet-fetch && go build -tags netgo -ldflags '-s -w' -o api ./cmd/api` |
+| Start Command | `./api` |
 | Health Check Path | `/health` |
 
 The build and start commands are the ones in `render.yaml`, and the health path
@@ -267,7 +278,6 @@ is exempt from rate limiting for the same reason as in step 1. Environment:
 
 | Variable | Value |
 |---|---|
-| `NODE_VERSION` | `22`. Render's default has moved on, and the blueprint pins 22. |
 | `OPENAI_API_KEY` | Your key. The only thing here that costs money. |
 | `API_JWT_SECRET` | `openssl rand -base64 32`. Vercel needs the same value. |
 | `REQUIRE_SIGN_IN` | `true`, exactly. |
@@ -309,7 +319,7 @@ As in step 2, with the Root Directory at `apps/web`. Environment:
 | `API_JWT_SECRET` | The same value as on Render. A mismatch is failure 1 above. |
 
 Then set `WEB_ORIGIN` on Render to the Vercel URL (scheme and host, no trailing
-slash: `main.ts` allows exactly that one origin) and let it restart.
+slash: the API allows exactly that one origin) and let it restart.
 
 To see that the lock is on, post to the API with no token:
 
@@ -331,7 +341,7 @@ running cost, and it is the same advice as under Costs.
 
 Set the cap knowing which models run, because they are not the ones the
 design's estimate assumed. That estimate ("under $1/month") was priced on
-`gpt-4o-mini`; `apps/api/src/llm/config.ts` actually runs `gpt-5.6-luna` for
+`gpt-4o-mini`; `apps/api-go/internal/llm` actually runs `gpt-5.6-luna` for
 replies and reviews (`/converse`, `/propose`) and `gpt-5.6-terra` for word cards
 (`/card`), at the prices listed there, plus `gpt-4o-mini-transcribe` when the
 phone falls back to recording. Expect the monthly bill to be higher than the

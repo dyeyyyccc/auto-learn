@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "pnpm --filter @auto-learn/shared build && pnpm --parallel --filter \"@auto-learn/shared\" --filter \"./apps/*\" dev",
     "dev:web": "pnpm --filter web dev",
-    "dev:api": "pnpm --filter api start:dev",
+    "dev:api": "pnpm --filter api-go dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "eval": "pnpm --filter @auto-learn/shared build && pnpm --filter @auto-learn/evals eval",

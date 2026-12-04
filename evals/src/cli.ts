@@ -141,7 +141,7 @@ async function main(): Promise<number> {
   if (!process.env.OPENAI_API_KEY) loadApiEnv();
   if (callsModel && !process.env.OPENAI_API_KEY) {
     process.stderr.write(
-      'OPENAI_API_KEY is not set, and apps/api/.env did not supply one.\n' +
+      'OPENAI_API_KEY is not set, and apps/api-go/.env did not supply one.\n' +
         'These evals call a real model on purpose — a mocked eval measures the mock.\n',
     );
     return 2;

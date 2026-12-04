@@ -1,5 +1,10 @@
 # api
 
+**Not deployed.** The API that serves is the Go service in `apps/api-go`. This
+is the TypeScript version it was ported from, kept for two jobs until they move:
+its tests record `contract/`, which the Go service is held to, and `evals`
+imports its prompts and model settings.
+
 The server half, on Hono. It holds a session between `/propose` writing a
 proposal and `/card` opening one of its gates (in Redis when `REDIS_URL` is
 set, so it runs serverless), streams both of those routes for seconds at a

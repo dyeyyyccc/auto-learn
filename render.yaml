@@ -22,20 +22,21 @@ services:
 
   - type: web
     name: auto-learn-api
-    runtime: node
+    runtime: go
+    # The API is the Go service. Commands below run inside this directory.
+    rootDir: apps/api-go
     plan: starter # Not free: the free tier sleeps, and sleeping resets the counters.
     region: oregon
     numInstances: 1
     healthCheckPath: /health
 
-    # packages/shared compiles to dist and the API imports the built output, so
-    # nothing else builds until this has run.
+    # WordNet first: the dictionary reads it off disk from wordnet/ beside the
+    # binary, and without it every word card answers 502. The download is
+    # checked against a recorded checksum and fails the build if it differs.
     buildCommand: >-
-      corepack enable &&
-      pnpm install --frozen-lockfile &&
-      pnpm --filter @auto-learn/shared build &&
-      pnpm --filter api build
-    startCommand: node apps/api/dist/main.js
+      go run ./cmd/wordnet-fetch &&
+      go build -tags netgo -ldflags '-s -w' -o api ./cmd/api
+    startCommand: ./api
 
     envVars:
       - key: OPENAI_API_KEY
@@ -48,8 +49,6 @@ services:
         sync: false
       - key: ELEVENLABS_VOICE_ID
         sync: false
-      - key: NODE_VERSION
-        value: 22
       # Without this the API keeps sessions in memory and still works —
       # correctly, on exactly one instance.
       - key: REDIS_URL

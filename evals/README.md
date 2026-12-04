@@ -22,7 +22,7 @@ pnpm eval --update-baseline --from-last   # record the run already on disk, call
 pnpm eval --target=http://localhost:3002  # score another implementation's calls
 ```
 
-`OPENAI_API_KEY` comes from `apps/api/.env` if it is not already in the
+`OPENAI_API_KEY` comes from `apps/api-go/.env` if it is not already in the
 environment — the same key, not a second copy to keep in sync.
 
 ## It scores production, not a copy of production
@@ -72,6 +72,9 @@ them with each other as well as with the baseline:
 pnpm eval --repeat=3
 pnpm eval --repeat=3 --target=http://localhost:3002
 ```
+
+The Evals workflow on GitHub does this for you: run it by hand from the Actions
+tab with `calls` set to `go`, `typescript` or `both`.
 
 ## What is scored
 

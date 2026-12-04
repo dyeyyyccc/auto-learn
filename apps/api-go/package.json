@@ -1,0 +1,9 @@
+{
+  "name": "api-go",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The API. Go, not Node: this file exists only so `pnpm dev` at the repository root starts it beside the web app.",
+  "scripts": {
+    "dev": "go run ./cmd/wordnet-fetch && go run ./cmd/api"
+  }
+}

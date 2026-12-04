@@ -8,7 +8,15 @@ import { fileURLToPath } from 'node:url';
  * environment is overwritten.
  */
 export function loadApiEnv(): void {
-  const path = fileURLToPath(new URL('../../apps/api/.env', import.meta.url));
+  // The API's own file first; the one beside the TypeScript it was ported
+  // from is still read, for a checkout that has only that.
+  for (const app of ['api-go', 'api']) loadEnvFile(app);
+}
+
+function loadEnvFile(app: string): void {
+  const path = fileURLToPath(
+    new URL(`../../apps/${app}/.env`, import.meta.url),
+  );
   if (!existsSync(path)) return;
 
   for (const line of readFileSync(path, 'utf8').split('\n')) {
