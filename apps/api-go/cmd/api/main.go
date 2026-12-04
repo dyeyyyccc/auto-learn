@@ -20,9 +20,14 @@ func main() {
 		port = "3001"
 	}
 
+	logBootState()
+
 	server := &http.Server{
-		Addr:    ":" + port,
-		Handler: app.New(app.Config{WebOrigin: os.Getenv("WEB_ORIGIN")}),
+		Addr: ":" + port,
+		Handler: app.New(app.Config{
+			WebOrigin: os.Getenv("WEB_ORIGIN"),
+			Sessions:  sessionStore(),
+		}),
 		// Bounds how long a client may take to send its headers. There is no
 		// write timeout on purpose: the streamed routes stay open for as long
 		// as a model is writing, and each bounds its own model call.

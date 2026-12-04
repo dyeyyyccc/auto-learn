@@ -60,13 +60,26 @@ jobs:
     defaults:
       run:
         working-directory: apps/api-go
+    # The session store is tested against a real Redis, not only a stand-in.
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      REDIS_TEST_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-go@v6
         with:
           go-version-file: apps/api-go/go.mod
-          cache: false # Nothing to cache: the module has no dependencies.
+          cache-dependency-path: apps/api-go/go.sum
 
       - name: Format
         run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }

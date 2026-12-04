@@ -38,7 +38,7 @@ func ported(method, path string) bool {
 		return true
 	}
 	switch path {
-	case "/health", "/nothing-here":
+	case "/health", "/nothing-here", "/telemetry", "/me":
 		return true
 	}
 	return false
