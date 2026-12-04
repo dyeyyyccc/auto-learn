@@ -84,11 +84,11 @@ func BareWord(token string) string {
 	return strings.TrimFunc(token, func(r rune) bool { return !isLetterOrNumber(r) })
 }
 
-// lower is toLowerCase for the comparisons made here. Go and JavaScript
+// Lower is toLowerCase for the comparisons made here. Go and JavaScript
 // lowercase the same way for every character that can appear in an English
 // lemma; they differ only in context-dependent special cases such as a final
 // Greek sigma.
-func lower(s string) string {
+func Lower(s string) string {
 	if utf8.ValidString(s) {
 		return strings.ToLower(s)
 	}

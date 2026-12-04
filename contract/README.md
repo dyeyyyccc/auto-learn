@@ -1,6 +1,6 @@
 # The API's contract
 
-Two records, both written by tests in `apps/api` and replayed by the Go port.
+Three records, all written by tests in `apps/api` and replayed by the Go port.
 
 ## The HTTP surface
 
@@ -40,6 +40,23 @@ lesson units.
 - **`apps/api-go`** replays it in `internal/text`, `internal/schema` and
   `internal/lesson`.
 
+## The dictionary
+
+`dictionary.json` is the third record: the WordNet entry the API builds for 82
+words (senses, their order and numbering, synonyms, and the words that are not
+there), and what it reads out of 19 Free Dictionary pronunciation payloads.
+
+- **Inputs** are in `apps/api/src/contract/dictionary-cases.ts`.
+- **`apps/api/src/contract/dictionary.spec.ts`** records and checks it, with
+  the same `UPDATE_CONTRACT=1` switch.
+- **`apps/api-go`** replays it in `internal/wordnet` and `internal/dictionary`.
+
+The words are chosen to avoid one thing. `wordpos` reads WordNet's four files
+at once and lists a word's parts of speech in the order the reads finish. For
+about 3,100 words two files need the same number of reads, the order is a race,
+and the TypeScript API does not always number those words' senses the same way
+twice. None of them is in the record.
+
 ## Reading a case
 
 Each case runs against a fresh app. `env` is set for the case, `model` holds
@@ -55,6 +72,5 @@ Only the response headers named in `contract.spec.ts` are part of the contract.
 
 ## Not covered yet
 
-A full word card. It needs the dictionary (WordNet on disk, plus a
-pronunciation lookup over the network), so its case is added when the
-dictionary is ported.
+A full word card over HTTP. Its case is added with the `/card` route, now that
+the dictionary it needs is recorded above.

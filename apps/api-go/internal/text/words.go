@@ -35,11 +35,11 @@ func InflectionsOf(base string) []string {
 // the speaking partner has to send "mitigated" for a turn that said
 // "mitigated", not the lemma.
 func FindUsedForm(sentence, lemma string) (form string, ok bool) {
-	base := lower(lemma)
+	base := Lower(lemma)
 	forms := append([]string{base}, InflectionsOf(base)...)
 
 	for _, token := range Fields(sentence) {
-		if bare := BareWord(token); bare != "" && slices.Contains(forms, lower(bare)) {
+		if bare := BareWord(token); bare != "" && slices.Contains(forms, Lower(bare)) {
 			return bare, true
 		}
 	}
@@ -58,7 +58,7 @@ var audioMediaTypes = []string{"audio/webm", "audio/ogg", "audio/mp4", "audio/mp
 // rejects every real recording Chrome makes.
 func IsAudioMediaType(value string) bool {
 	base, _, _ := strings.Cut(value, ";")
-	return slices.Contains(audioMediaTypes, lower(Trim(base)))
+	return slices.Contains(audioMediaTypes, Lower(Trim(base)))
 }
 
 // WordsToTeach returns every word in a replacement that could be the lesson,
@@ -159,5 +159,5 @@ func set(words ...string) map[string]bool {
 
 // IsFunctionWord is case-folded, because a span can start a sentence.
 func IsFunctionWord(word string) bool {
-	return functionWords[lower(Trim(word))]
+	return functionWords[Lower(Trim(word))]
 }

@@ -1,0 +1,3540 @@
+{
+  "lookupWord": [
+    {
+      "word": "address",
+      "entry": {
+        "word": "address",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "(computer science) the code that identifies where a piece of information is stored  "
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "speak to",
+            "example": "He addressed the crowd outside the window"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "the place where a person or organization can be found or communicated with  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "give a speech to",
+            "example": "The chairman addressed the board of trustees"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "the act of delivering a formal spoken communication to an audience",
+            "example": "he listened to an address on minor Roman poets"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "put an address on (an envelope)  "
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "the manner of speaking to another individual",
+            "example": "he failed in his manner of address to the captain"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "direct a question at someone  "
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "a sign in front of a house or business carrying the conventional form by which its location is described  "
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "verb",
+            "definition": "address or apply oneself to something, direct one's efforts towards something, such as a question  "
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "noun",
+            "definition": "written directions for finding some location",
+            "example": "written on letters or packages that are to be delivered to that location"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "verb",
+            "definition": "greet, as with a prescribed form, title, or name",
+            "example": "He always addresses me with `Sir'"
+          }
+        ],
+        "synonyms": [
+          "computer address",
+          "reference",
+          "speech",
+          "destination",
+          "name and address",
+          "savoir-faire",
+          "turn to",
+          "speak",
+          "direct",
+          "call",
+          "cover",
+          "treat"
+        ]
+      }
+    },
+    {
+      "word": "corroborate",
+      "entry": {
+        "word": "corroborate",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "establish or strengthen as with new evidence or facts",
+            "example": "his story confirmed my doubts"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "give evidence for  "
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "support with evidence or authority or make more certain or confirm",
+            "example": "The stories and claims were born out by the evidence"
+          }
+        ],
+        "synonyms": [
+          "confirm",
+          "sustain",
+          "substantiate",
+          "support",
+          "affirm",
+          "validate",
+          "underpin",
+          "bear out"
+        ]
+      }
+    },
+    {
+      "word": "elucidate",
+      "entry": {
+        "word": "elucidate",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "make clear and (more) comprehensible",
+            "example": "clarify the mystery surrounding her death"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "make free from confusion or ambiguity",
+            "example": "make clear"
+          }
+        ],
+        "synonyms": [
+          "clarify",
+          "clear up",
+          "clear",
+          "shed light on",
+          "crystallize",
+          "crystallise",
+          "crystalize",
+          "crystalise",
+          "straighten out",
+          "sort out",
+          "enlighten",
+          "illuminate"
+        ]
+      }
+    },
+    {
+      "word": "leverage",
+      "entry": {
+        "word": "leverage",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "supplement with leverage",
+            "example": "leverage the money that is already available"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "the mechanical advantage gained by being in a position to use a lever  "
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "provide with leverage",
+            "example": "We need to leverage this company"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "strategic advantage",
+            "example": "power to act effectively"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "investing with borrowed money as a way to amplify potential gains (at the risk of greater losses)  "
+          }
+        ],
+        "synonyms": [
+          "purchase",
+          "leveraging"
+        ]
+      }
+    },
+    {
+      "word": "mitigate",
+      "entry": {
+        "word": "mitigate",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "lessen or to try to lessen the seriousness or extent of",
+            "example": "The circumstances extenuate the crime"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "make less severe or harsh",
+            "example": "mitigating circumstances"
+          }
+        ],
+        "synonyms": [
+          "extenuate",
+          "palliate"
+        ]
+      }
+    },
+    {
+      "word": "robust",
+      "entry": {
+        "word": "robust",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "sturdy and strong in form, constitution, or construction",
+            "example": "a robust body"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "marked by richness and fullness of flavor",
+            "example": "a rich ruby port"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "strong enough to withstand or overcome intellectual challenges or adversity",
+            "example": "the experiment yielded robust results"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "rough and crude",
+            "example": "a robust tale"
+          }
+        ],
+        "synonyms": [
+          "full-bodied",
+          "racy",
+          "rich"
+        ]
+      }
+    },
+    {
+      "word": "salient",
+      "entry": {
+        "word": "salient",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "(military) the part of the line of battle that projects closest to the enemy  "
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "having a quality that thrusts itself into attention",
+            "example": "an outstanding fact of our time is that nations poisoned by anti semitism proved less fortunate in regard to their own freedom"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "(of angles) pointing outward at an angle of less than 180 degrees  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "represented as leaping (rampant but leaning forward)  "
+          }
+        ],
+        "synonyms": [
+          "outstanding",
+          "prominent",
+          "spectacular",
+          "striking",
+          "salient(ip)"
+        ]
+      }
+    },
+    {
+      "word": "significant",
+      "entry": {
+        "word": "significant",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "important in effect or meaning",
+            "example": "a significant change in tax laws"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "of considerable importance, size, or worth",
+            "example": "won by a substantial margin"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "too closely correlated to be attributed to chance and therefore indicating a systematic relation",
+            "example": "the interaction effect is significant at the .01 level"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "rich in significance or implication",
+            "example": "a meaning look"
+          }
+        ],
+        "synonyms": [
+          "important",
+          "substantial",
+          "meaning(a)",
+          "pregnant"
+        ]
+      }
+    },
+    {
+      "word": "substantial",
+      "entry": {
+        "word": "substantial",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "of considerable importance, size, or worth",
+            "example": "won by a substantial margin"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "of or relating to the real nature or essential elements of something",
+            "example": "a substantial argument"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "having substance or capable of being treated as fact",
+            "example": "not imaginary"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "providing abundant nourishment",
+            "example": "a hearty meal"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adjective",
+            "definition": "of good quality and condition",
+            "example": "solidly built"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "adjective",
+            "definition": "having an abundant supply of money or possessions of value",
+            "example": "an affluent banker"
+          }
+        ],
+        "synonyms": [
+          "significant",
+          "substantive",
+          "real",
+          "material",
+          "hearty",
+          "satisfying",
+          "solid",
+          "square",
+          "strong",
+          "affluent",
+          "flush",
+          "loaded"
+        ]
+      }
+    },
+    {
+      "word": "run",
+      "entry": {
+        "word": "run",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "a score in baseball made by a runner touching all four bases safely",
+            "example": "the Yankees scored 3 runs in the bottom of the 9th"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "move fast by using one's feet, with one foot off the ground at any given time",
+            "example": "Don't run--you'll be out of breath"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "the act of testing something",
+            "example": "in the experimental trials the amount of carbon was measured separately"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "flee",
+            "example": "take to one's heels"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "a race run on foot",
+            "example": "she broke the record for the half-mile run"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "stretch out over a distance, space, time, or scope",
+            "example": "run or extend between two points or beyond a certain point"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "an unbroken series of events",
+            "example": "had a streak of bad luck"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "direct or control",
+            "example": "projects, businesses, etc."
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "(American football) a play in which a player attempts to carry the ball through or past the opposing team",
+            "example": "the defensive line braced to stop the run"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "verb",
+            "definition": "have a particular form",
+            "example": "the story or argument runs as follows"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "noun",
+            "definition": "a regular trip",
+            "example": "the ship made its run in record time"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "verb",
+            "definition": "move along, of liquids",
+            "example": "Water flowed into the cave"
+          }
+        ],
+        "synonyms": [
+          "tally",
+          "test",
+          "trial",
+          "footrace",
+          "foot race",
+          "streak",
+          "running",
+          "running play",
+          "running game",
+          "rivulet",
+          "rill",
+          "runnel"
+        ]
+      }
+    },
+    {
+      "word": "set",
+      "entry": {
+        "word": "set",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "(usually followed by `to' or `for') on the point of or strongly disposed",
+            "example": "in no fit state to continue"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "a group of things of the same kind that belong together and are so used",
+            "example": "a set of books"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "put into a certain place or abstract location",
+            "example": "Put your things here"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "fixed and unmoving",
+            "example": "with eyes set in a fixed glassy stare"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "(mathematics) an abstract collection of numbers or symbols",
+            "example": "the set of prime numbers is infinite"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "fix conclusively or authoritatively",
+            "example": "set the rules"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adjective",
+            "definition": "situated in a particular spot or position",
+            "example": "valuable centrally located urban land"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "noun",
+            "definition": "several exercises intended to be done in series",
+            "example": "he did four sets of the incline bench press"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "verb",
+            "definition": "decide upon or fix definitely",
+            "example": "fix the variables"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "adjective",
+            "definition": "set down according to a plan",
+            "example": "a carefully laid table with places set for four people"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "noun",
+            "definition": "representation consisting of the scenery and other properties used to identify the location of a dramatic production",
+            "example": "the sets were meticulously authentic"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "verb",
+            "definition": "establish as the highest level or best performance",
+            "example": "set a record"
+          }
+        ],
+        "synonyms": [
+          "fit(p)",
+          "primed(p)",
+          "set(p)",
+          "fixed",
+          "rigid",
+          "located",
+          "placed",
+          "situated",
+          "laid",
+          "determined",
+          "dictated",
+          "hardened"
+        ]
+      }
+    },
+    {
+      "word": "well",
+      "entry": {
+        "word": "well",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "come up, as of a liquid",
+            "example": "Tears well in her eyes"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "in good health especially after having suffered illness or injury",
+            "example": "appears to be entirely well"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "a deep hole or shaft dug or drilled to obtain water or oil or gas or brine  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adverb",
+            "definition": "(often used as a combining form) in a good or proper or satisfactory manner or to a high standard (`good' is a nonstandard dialectal variant for `well')",
+            "example": "the children behaved well"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adjective",
+            "definition": "resulting favorably",
+            "example": "it's a good thing that I wasn't there"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "a cavity or vessel used to contain liquid  "
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adverb",
+            "definition": "thoroughly or completely",
+            "example": "fully"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "adjective",
+            "definition": "wise or advantageous and hence advisable",
+            "example": "it would be well to start early"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "an abundant source",
+            "example": "she was a well of information"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "adverb",
+            "definition": "indicating high probability",
+            "example": "in all likelihood"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "noun",
+            "definition": "an open shaft through the floors of a building (as for a stairway)  "
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "adverb",
+            "definition": "(used for emphasis or as an intensifier) entirely or fully",
+            "example": "a book well worth reading"
+          }
+        ],
+        "synonyms": [
+          "swell",
+          "good",
+          "well(p)",
+          "wellspring",
+          "fountainhead",
+          "easily",
+          "considerably",
+          "substantially",
+          "intimately",
+          "advantageously",
+          "comfortably"
+        ]
+      }
+    },
+    {
+      "word": "light",
+      "entry": {
+        "word": "light",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "with few burdens",
+            "example": "experienced travellers travel light"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "make lighter or brighter",
+            "example": "This lamp lightens the room a bit"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "(physics) electromagnetic radiation that can produce a visual sensation",
+            "example": "the light was filtered through a soft glass window"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "of comparatively little physical weight or density",
+            "example": "a light load"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "begin to smoke",
+            "example": "After the meal, some of the diners lit up"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "any device serving as a source of illumination",
+            "example": "he stopped the car and turned off the lights"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adjective",
+            "definition": "(used of color) having a relatively small amount of coloring agent",
+            "example": "light blue"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "to come to rest, settle",
+            "example": "Misfortune lighted upon him"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "a particular perspective or aspect of a situation",
+            "example": "although he saw it in a different light, he still did not understand"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "adjective",
+            "definition": "of the military or industry",
+            "example": "using (or being) relatively small or light arms or equipment"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "cause to start burning",
+            "example": "subject to fire or great heat"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "noun",
+            "definition": "the quality of being luminous",
+            "example": "emitting or reflecting light"
+          }
+        ],
+        "synonyms": [
+          "lightly",
+          "illume",
+          "illumine",
+          "light up",
+          "illuminate",
+          "fire up",
+          "alight",
+          "perch",
+          "ignite",
+          "fall",
+          "unhorse",
+          "dismount"
+        ]
+      }
+    },
+    {
+      "word": "sound",
+      "entry": {
+        "word": "sound",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "appear in a certain way",
+            "example": "This sounds interesting"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "financially secure and safe",
+            "example": "sound investments"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "the particular auditory effect produced by a given cause",
+            "example": "the sound of rain on the roof"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "make a certain noise or sound",
+            "example": "She went `Mmmmm'"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adjective",
+            "definition": "exercising or showing good judgment",
+            "example": "healthy scepticism"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "the subjective sensation of hearing something",
+            "example": "he strained to hear the faint sounds"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "verb",
+            "definition": "give off a certain sound or sounds",
+            "example": "This record sounds scratchy"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "adjective",
+            "definition": "in good condition",
+            "example": "free from defect or damage or decay"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "mechanical vibrations transmitted by an elastic medium",
+            "example": "falling trees make a sound in the forest even when no one is there to hear them"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "verb",
+            "definition": "announce by means of a sound",
+            "example": "sound the alarm"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "adjective",
+            "definition": "in excellent physical condition",
+            "example": "good teeth"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "noun",
+            "definition": "the sudden occurrence of an audible event",
+            "example": "the sound awakened them"
+          }
+        ],
+        "synonyms": [
+          "go",
+          "voice",
+          "vocalize",
+          "vocalise",
+          "fathom",
+          "healthy",
+          "intelligent",
+          "levelheaded",
+          "level-headed",
+          "good",
+          "reasoned",
+          "well-grounded"
+        ]
+      }
+    },
+    {
+      "word": "close",
+      "entry": {
+        "word": "close",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "near in time or place or relationship",
+            "example": "as the wedding day drew near"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "the temporal end",
+            "example": "the concluding time"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "at or within a short distance in space or time or having elements near each other",
+            "example": "close to noon"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "move so that an opening or passage is obstructed",
+            "example": "make shut"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adverb",
+            "definition": "in an attentive manner",
+            "example": "he remained close on his guard"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "the last section of a communication",
+            "example": "in conclusion I want to say..."
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adjective",
+            "definition": "close in relevance or relationship",
+            "example": "a close family"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "become closed",
+            "example": "The windows closed with a loud bang"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "the concluding part of any performance  "
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "adjective",
+            "definition": "not far distant in time or space or degree or circumstances",
+            "example": "near neighbors"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "cease to operate or cause to cease operating",
+            "example": "The owners decided to move and to close the factory"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "adjective",
+            "definition": "rigorously attentive",
+            "example": "strict and thorough"
+          }
+        ],
+        "synonyms": [
+          "near",
+          "nigh",
+          "closely",
+          "tight",
+          "stopping point",
+          "finale",
+          "finis",
+          "finish",
+          "last",
+          "conclusion",
+          "end",
+          "closing"
+        ]
+      }
+    },
+    {
+      "word": "round",
+      "entry": {
+        "word": "round",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "from beginning to end",
+            "example": "throughout"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "having the shape or form of a circle  "
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "wind around",
+            "example": "move along a circular course"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "a charge of ammunition for a single shot  "
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adjective",
+            "definition": "(of sounds) full and rich",
+            "example": "orotund tones"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "make round",
+            "example": "round the edges"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "an interval during which a recurring sequence of events occurs",
+            "example": "the never-ending cycle of the seasons"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "adjective",
+            "definition": "(mathematics) expressed to the nearest integer, ten, hundred, or thousand",
+            "example": "in round numbers"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "verb",
+            "definition": "pronounce with rounded lips  "
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "noun",
+            "definition": "a regular route for a sentry or policeman",
+            "example": "in the old days a policeman walked a beat and knew all his people by name"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "attack in speech or writing",
+            "example": "The editors of the left-leaning paper attacked the new House Speaker"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "noun",
+            "definition": "(often plural) a series of professional calls (usually in a set order)",
+            "example": "the doctor goes on his rounds first thing every morning"
+          }
+        ],
+        "synonyms": [
+          "around",
+          "circular",
+          "orotund",
+          "rotund",
+          "pear-shaped",
+          "round out",
+          "round off",
+          "labialize",
+          "labialise",
+          "attack",
+          "assail",
+          "lash out"
+        ]
+      }
+    },
+    {
+      "word": "back",
+      "entry": {
+        "word": "back",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "related to or located at the back",
+            "example": "the back yard"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adverb",
+            "definition": "in or to or toward a former location",
+            "example": "she went back to her parents' house"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "the posterior part of a human (or animal) body from the neck to the end of the spine",
+            "example": "his back was nicely tanned"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "be behind",
+            "example": "approve of"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adjective",
+            "definition": "located at or near the back of an animal",
+            "example": "back (or hind) legs"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "adverb",
+            "definition": "at or to or toward the back or rear",
+            "example": "he moved back"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "the side that goes last or is not normally seen",
+            "example": "he wrote the date on the back of the photograph"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "travel backward",
+            "example": "back into the driveway"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "adjective",
+            "definition": "of an earlier date",
+            "example": "back issues of the magazine"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "adverb",
+            "definition": "in or to or toward an original condition",
+            "example": "he went back to sleep"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "noun",
+            "definition": "the part of something that is furthest from the normal viewer",
+            "example": "he stood at the back of the stage"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "verb",
+            "definition": "give support or one's approval to",
+            "example": "I'll second that motion"
+          }
+        ],
+        "synonyms": [
+          "back(a)",
+          "hind(a)",
+          "hinder(a)",
+          "backward",
+          "backwards",
+          "rearward",
+          "rearwards",
+          "dorsum",
+          "rear",
+          "spinal column",
+          "vertebral column",
+          "spine"
+        ]
+      }
+    },
+    {
+      "word": "like",
+      "entry": {
+        "word": "like",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "a similar kind",
+            "example": "dogs, foxes, and the like"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "resembling or similar",
+            "example": "having the same or some of the same characteristics"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "prefer or wish to do something",
+            "example": "Do you care to try this dish?"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "a kind of person",
+            "example": "We'll not see his like again"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adjective",
+            "definition": "equal in amount or value",
+            "example": "like amounts"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "find enjoyable or agreeable",
+            "example": "I like jogging"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adjective",
+            "definition": "having the same or similar characteristics",
+            "example": "all politicians are alike"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "be fond of",
+            "example": "I like my nephews"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "adjective",
+            "definition": "conforming in every respect",
+            "example": "boxes with corresponding dimensions"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "verb",
+            "definition": "feel about or towards",
+            "example": "consider, evaluate, or regard"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "want to have",
+            "example": "I'd like a beer now!"
+          }
+        ],
+        "synonyms": [
+          "the like",
+          "the likes of",
+          "ilk",
+          "similar",
+          "same",
+          "alike(p)",
+          "comparable",
+          "corresponding",
+          "wish",
+          "care"
+        ]
+      }
+    },
+    {
+      "word": "even",
+      "entry": {
+        "word": "even",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "the latter part of the day (the period of decreasing daylight from late afternoon until nightfall)",
+            "example": "he enjoyed the evening light across the lake"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "make level or straight",
+            "example": "level the ground"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adverb",
+            "definition": "used as an intensive especially to indicate something unexpected",
+            "example": "even an idiot knows that"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "divisible by two  "
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "become even or more even",
+            "example": "even out the surface"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "adverb",
+            "definition": "in spite of",
+            "example": "notwithstanding"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adjective",
+            "definition": "equal in degree or extent or amount",
+            "example": "or equally matched or balanced"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "make even or more even  "
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "adverb",
+            "definition": "to a greater degree or extent",
+            "example": "used with comparisons"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "adjective",
+            "definition": "being level or straight or regular and without variation as e.g. in shape or texture",
+            "example": "or being in the same plane or at the same height as something else (i.e. even with)"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "adverb",
+            "definition": "to the full extent",
+            "example": "loyal even unto death"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "adjective",
+            "definition": "symmetrically arranged",
+            "example": "even features"
+          }
+        ],
+        "synonyms": [
+          "evening",
+          "eve",
+          "eventide",
+          "flush",
+          "level",
+          "even out",
+          "yet",
+          "still",
+          "fifty-fifty",
+          "regular",
+          "tied(p)",
+          "level(p)"
+        ]
+      }
+    },
+    {
+      "word": "right",
+      "entry": {
+        "word": "right",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "make reparations or amends for",
+            "example": "right a wrongs done to the victims of the Holocaust"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "an abstract idea of that which is due to a person or governmental body by law or tradition or nature",
+            "example": "they are endowed by their Creator with certain unalienable Rights"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adverb",
+            "definition": "precisely, exactly",
+            "example": "stand right here!"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "being or located on or directed toward the side of the body to the east when facing north",
+            "example": "my right hand"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "put in or restore to an upright position",
+            "example": "They righted the sailboat that had capsized"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "location near or direction toward the right side",
+            "example": "i.e. the side to the south when a person or object faces east"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adverb",
+            "definition": "immediately",
+            "example": "she called right after dinner"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "adjective",
+            "definition": "free from error",
+            "example": "especially conforming to fact or truth"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "verb",
+            "definition": "regain an upright or proper position",
+            "example": "The capsized boat righted again"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "noun",
+            "definition": "the piece of ground in the outfield on the catcher's right  "
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "adverb",
+            "definition": "exactly",
+            "example": "he fell flop on his face"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "adjective",
+            "definition": "socially right or correct",
+            "example": "it isn't right to leave the party without saying goodbye"
+          }
+        ],
+        "synonyms": [
+          "compensate",
+          "redress",
+          "correct",
+          "rectify",
+          "right field",
+          "rightfield",
+          "right wing",
+          "right hand",
+          "rightfulness",
+          "flop",
+          "properly",
+          "decently"
+        ]
+      }
+    },
+    {
+      "word": "open",
+      "entry": {
+        "word": "open",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "a clear or unobstructed space or expanse of land or water",
+            "example": "finally broke out of the forest into the open"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "cause to open or to become open",
+            "example": "Mary opened the car door"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "affording unobstructed entrance and exit",
+            "example": "not shut or closed"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "where the air is unconfined",
+            "example": "he wanted to get outdoors a little"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "start to operate or function or cause to start operating or functioning",
+            "example": "open a business"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "adjective",
+            "definition": "affording free passage or access",
+            "example": "open drains"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "a tournament in which both professionals and amateurs may play  "
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "become open",
+            "example": "The door opened"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "adjective",
+            "definition": "with no protection or shield",
+            "example": "the exposed northeast frontier"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "noun",
+            "definition": "information that has become public",
+            "example": "all the reports were out in the open"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "begin or set in action, of meetings, speeches, recitals, etc.",
+            "example": "He opened the meeting with a long speech"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "adjective",
+            "definition": "open to or in view of all",
+            "example": "an open protest"
+          }
+        ],
+        "synonyms": [
+          "clear",
+          "outdoors",
+          "out-of-doors",
+          "open air",
+          "surface",
+          "open up",
+          "unfold",
+          "spread",
+          "spread out",
+          "afford",
+          "give",
+          "unfastened"
+        ]
+      }
+    },
+    {
+      "word": "about",
+      "entry": {
+        "word": "about",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "on the move",
+            "example": "up and about"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adverb",
+            "definition": "(of quantities) imprecise but fairly close to correct",
+            "example": "lasted approximately an hour"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adverb",
+            "definition": "all around or on all sides",
+            "example": "dirty clothes lying around (or about)"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adverb",
+            "definition": "in the area or vicinity",
+            "example": "a few spectators standing about"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "adverb",
+            "definition": "used of movement to or among many different places or in no particular direction",
+            "example": "wandering about with no place to go"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "adverb",
+            "definition": "in or to a reversed position or direction",
+            "example": "about face"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "adverb",
+            "definition": "in rotation or succession",
+            "example": "turn about is fair play"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "adverb",
+            "definition": "(of actions or states) slightly short of or not quite accomplished",
+            "example": "all but"
+          }
+        ],
+        "synonyms": [
+          "about(p)",
+          "astir(p)",
+          "approximately",
+          "close to",
+          "just about",
+          "some",
+          "roughly",
+          "more or less",
+          "around",
+          "or so",
+          "almost",
+          "most"
+        ]
+      }
+    },
+    {
+      "word": "account",
+      "entry": {
+        "word": "account",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "be the sole or primary factor in the existence, acquisition, supply, or disposal of something",
+            "example": "Passing grades account for half of the grades given in this exam"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "a record or narrative description of past events",
+            "example": "a history of France"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "keep an account of  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "a short account of the news",
+            "example": "the report of his speech"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "to give an account or representation of in words",
+            "example": "Discreet Italian police described it in a manner typically continental"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "a formal contractual relationship established to provide for regular banking or brokerage or business services",
+            "example": "he asked to see the executive who handled his account"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "verb",
+            "definition": "furnish a justifying analysis or explanation",
+            "example": "I can't account for the missing money"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "noun",
+            "definition": "a statement that makes something comprehensible by describing the relevant structure or operation or circumstances etc.",
+            "example": "the explanation was very simple"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "grounds",
+            "example": "don't do it on my account"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "noun",
+            "definition": "importance or value",
+            "example": "a person of considerable account"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "noun",
+            "definition": "a statement of recent transactions and the resulting balance",
+            "example": "they send me an accounting every month"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "noun",
+            "definition": "the act of informing by verbal report",
+            "example": "he heard reports that they were causing trouble"
+          }
+        ],
+        "synonyms": [
+          "calculate",
+          "report",
+          "describe",
+          "answer for",
+          "history",
+          "chronicle",
+          "story",
+          "news report",
+          "write up",
+          "business relationship",
+          "explanation",
+          "score"
+        ]
+      }
+    },
+    {
+      "word": "act",
+      "entry": {
+        "word": "act",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "a legal document codifying the result of deliberations of a committee or society or legislative body  "
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "perform an action, or work out or perform (an action)",
+            "example": "think before you act"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "something that people do or cause to happen  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "behave in a certain manner",
+            "example": "show a certain behavior"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "a subdivision of a play or opera or ballet  "
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "play a role or part",
+            "example": "Gielgud played Hamlet"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "a short performance that is part of a longer program",
+            "example": "he did his act three times every evening"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "discharge one's duties",
+            "example": "She acts as the chair"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "a manifestation of insincerity",
+            "example": "he put on quite an act for her benefit"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "verb",
+            "definition": "pretend to have certain qualities or state of mind",
+            "example": "He acted the idiot"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "be suitable for theatrical performance",
+            "example": "This scene acts well"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "verb",
+            "definition": "have an effect or outcome",
+            "example": "often the one desired or expected"
+          }
+        ],
+        "synonyms": [
+          "enactment",
+          "deed",
+          "human action",
+          "human activity",
+          "routine",
+          "number",
+          "turn",
+          "bit",
+          "move",
+          "behave",
+          "do",
+          "play"
+        ]
+      }
+    },
+    {
+      "word": "american",
+      "entry": {
+        "word": "american",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "of or relating to the United States of America or its people or language or culture",
+            "example": "American citizens"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "a native or inhabitant of the United States  "
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "of or relating to or characteristic of the continents and islands of the Americas",
+            "example": "the American hemisphere"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "the English language as used in the United States  "
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "a native or inhabitant of a North American or Central American or South American country  "
+          }
+        ],
+        "synonyms": [
+          "American English",
+          "American language"
+        ]
+      }
+    },
+    {
+      "word": "age",
+      "entry": {
+        "word": "age",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "begin to seem older",
+            "example": "get older"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "how long something has existed",
+            "example": "it was replaced because of its age"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "grow old or older",
+            "example": "She aged gracefully"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "an era of history having some distinctive feature",
+            "example": "we live in a litigious age"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "make older",
+            "example": "The death of his child aged him tremendously"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "a time of life (usually defined in years) at which some particular qualification or power arises",
+            "example": "she was now of school age"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "a prolonged period of time",
+            "example": "we've known each other for ages"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "noun",
+            "definition": "a late time of life",
+            "example": "old age is not for sissies"
+          }
+        ],
+        "synonyms": [
+          "senesce",
+          "get on",
+          "mature",
+          "maturate",
+          "historic period",
+          "eld",
+          "long time",
+          "years",
+          "old age",
+          "geezerhood"
+        ]
+      }
+    },
+    {
+      "word": "air",
+      "entry": {
+        "word": "air",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "expose to fresh air",
+            "example": "aerate your old sneakers"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "a mixture of gases (especially oxygen) required for breathing",
+            "example": "the stuff that the wind consists of"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "be broadcast",
+            "example": "This show will air Saturdays at 2 P.M."
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "the region above the ground",
+            "example": "her hand stopped in mid air"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "broadcast over the airwaves, as in radio or television",
+            "example": "We cannot air this X-rated song"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "a distinctive but intangible quality surrounding a person or thing",
+            "example": "an air of mystery"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "verb",
+            "definition": "make public",
+            "example": "She aired her opinions on welfare"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "noun",
+            "definition": "a slight wind (usually refreshing)",
+            "example": "the breeze was cooled by the lake"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "verb",
+            "definition": "expose to warm or heated air, so as to dry",
+            "example": "Air linen"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "noun",
+            "definition": "the mass of air surrounding the Earth",
+            "example": "there was great heat as the comet entered the atmosphere"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "expose to cool or cold air so as to cool or freshen",
+            "example": "air the old winter clothes"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "noun",
+            "definition": "once thought to be one of four elements composing the universe (Empedocles)  "
+          }
+        ],
+        "synonyms": [
+          "air out",
+          "aerate",
+          "send",
+          "broadcast",
+          "beam",
+          "transmit",
+          "publicize",
+          "publicise",
+          "bare",
+          "vent",
+          "ventilate",
+          "aura"
+        ]
+      }
+    },
+    {
+      "word": "sturdy",
+      "entry": {
+        "word": "sturdy",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "having rugged physical strength",
+            "example": "inured to fatigue or hardships"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "not making concessions",
+            "example": "took an uncompromising stance in the peace talks"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "substantially made or constructed",
+            "example": "sturdy steel shelves"
+          }
+        ],
+        "synonyms": [
+          "hardy",
+          "stalwart",
+          "stout",
+          "uncompromising",
+          "inflexible",
+          "tough"
+        ]
+      }
+    },
+    {
+      "word": "ubiquitous",
+      "entry": {
+        "word": "ubiquitous",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "being present everywhere at once  "
+          }
+        ],
+        "synonyms": [
+          "omnipresent"
+        ]
+      }
+    },
+    {
+      "word": "obfuscate",
+      "entry": {
+        "word": "obfuscate",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "make obscure or unclear  "
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "quickly",
+      "entry": {
+        "word": "quickly",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "with speed",
+            "example": "he works quickly"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adverb",
+            "definition": "with little or no delay",
+            "example": "the rescue squad arrived promptly"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adverb",
+            "definition": "without taking pains",
+            "example": "he looked cursorily through the magazine"
+          }
+        ],
+        "synonyms": [
+          "rapidly",
+          "speedily",
+          "chop-chop",
+          "apace",
+          "in short order",
+          "promptly",
+          "quick",
+          "cursorily"
+        ]
+      }
+    },
+    {
+      "word": "happily",
+      "entry": {
+        "word": "happily",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "in a joyous manner",
+            "example": "they shouted happily"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adverb",
+            "definition": "in an unexpectedly lucky way",
+            "example": "happily he was not injured"
+          }
+        ],
+        "synonyms": [
+          "merrily",
+          "mirthfully",
+          "gayly",
+          "blithely",
+          "jubilantly"
+        ]
+      }
+    },
+    {
+      "word": "be",
+      "entry": {
+        "word": "be",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "a light strong brittle grey toxic bivalent metallic element  "
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "have the quality of being",
+            "example": "(copula, used with an adjective or a predicate noun)"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "be identical to",
+            "example": "be someone or something"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "occupy a certain position or area",
+            "example": "be somewhere"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "have an existence, be extant",
+            "example": "Is there a God?"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "happen, occur, take place",
+            "example": "I lost my wallet"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "verb",
+            "definition": "be identical or equivalent to",
+            "example": "One dollar equals 1,000 rubles these days!"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "form or compose",
+            "example": "This money is my only income"
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "verb",
+            "definition": "work in a specific place, with a specific subject, or in a specific function",
+            "example": "He is a herpetologist"
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "verb",
+            "definition": "represent, as of a character on stage",
+            "example": "Derek Jacobi was Hamlet"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "verb",
+            "definition": "spend or use time",
+            "example": "I may be an hour"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "verb",
+            "definition": "have life, be alive",
+            "example": "Our great leader is no more"
+          }
+        ],
+        "synonyms": [
+          "beryllium",
+          "glucinium",
+          "atomic number 4",
+          "exist",
+          "equal",
+          "constitute",
+          "represent",
+          "make up",
+          "comprise",
+          "follow",
+          "embody",
+          "personify"
+        ]
+      }
+    },
+    {
+      "word": "good",
+      "entry": {
+        "word": "good",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "(often used as a combining form) in a good or proper or satisfactory manner or to a high standard (`good' is a nonstandard dialectal variant for `well')",
+            "example": "the children behaved well"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "benefit",
+            "example": "for your own good"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "having desirable or positive qualities especially those suitable for a thing specified",
+            "example": "good news from the hospital"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adverb",
+            "definition": "completely and absolutely (`good' is sometimes used informally for `thoroughly')",
+            "example": "he was soundly defeated"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "moral excellence or admirableness",
+            "example": "there is much good to be found in people"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "adjective",
+            "definition": "having the normally expected amount",
+            "example": "gives full measure"
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "that which is pleasing or valuable or useful",
+            "example": "weigh the good against the bad"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "adjective",
+            "definition": "morally admirable  "
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "articles of commerce  "
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "adjective",
+            "definition": "deserving of esteem and respect",
+            "example": "all respectable companies give guarantees"
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "adjective",
+            "definition": "promoting or enhancing well-being",
+            "example": "an arms limitation agreement beneficial to all countries"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "adjective",
+            "definition": "agreeable or pleasing",
+            "example": "we all had a good time"
+          }
+        ],
+        "synonyms": [
+          "well",
+          "thoroughly",
+          "soundly",
+          "goodness",
+          "commodity",
+          "trade good",
+          "full",
+          "estimable",
+          "honorable",
+          "respectable",
+          "beneficial",
+          "just"
+        ]
+      }
+    },
+    {
+      "word": "mother-in-law",
+      "entry": {
+        "word": "mother-in-law",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "the mother of your spouse  "
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "o'clock",
+      "entry": {
+        "word": "o'clock",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "according to the clock",
+            "example": "it's three o'clock in Tokyo now"
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "a.d.",
+      "entry": {
+        "word": "a.d.",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "in the Christian era",
+            "example": "used before dates after the supposed year Christ was born"
+          }
+        ],
+        "synonyms": [
+          "AD",
+          "anno Domini"
+        ]
+      }
+    },
+    {
+      "word": "'tween",
+      "entry": {
+        "word": "'tween",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "in between",
+            "example": "two houses with a tree between"
+          }
+        ],
+        "synonyms": [
+          "between"
+        ]
+      }
+    },
+    {
+      "word": "'hood",
+      "entry": {
+        "word": "'hood",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "(slang) a neighborhood  "
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "a",
+      "entry": {
+        "word": "a",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "a metric unit of length equal to one ten billionth of a meter (or 0.0001 micron)",
+            "example": "used to specify wavelengths of electromagnetic radiation"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "any of several fat-soluble vitamins essential for normal vision",
+            "example": "prevents night blindness or inflammation or dryness of the eyes"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "one of the four nucleotides used in building DNA",
+            "example": "all four nucleotides have a common phosphate group and a sugar (ribose)"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "(biochemistry) purine base found in DNA and RNA",
+            "example": "pairs with thymine in DNA and with uracil in RNA"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "the basic unit of electric current adopted under the Systeme International d'Unites",
+            "example": "a typical household circuit carries 15 to 50 amps"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "the 1st letter of the Roman alphabet  "
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "the blood group whose red cells carry the A antigen  "
+          }
+        ],
+        "synonyms": [
+          "angstrom",
+          "angstrom unit",
+          "vitamin A",
+          "antiophthalmic factor",
+          "axerophthol",
+          "deoxyadenosine monophosphate",
+          "adenine",
+          "ampere",
+          "amp",
+          "type A",
+          "group A"
+        ]
+      }
+    },
+    {
+      "word": "i",
+      "entry": {
+        "word": "i",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "used of a single unit or thing",
+            "example": "not two or more"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "a nonmetallic element belonging to the halogens",
+            "example": "used especially in medicine and photography and in dyes"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "the smallest whole number or a numeral representing this number",
+            "example": "he has the one but will need a two and three to go with it"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "the 9th letter of the Roman alphabet  "
+          }
+        ],
+        "synonyms": [
+          "one",
+          "1",
+          "ane",
+          "iodine",
+          "iodin",
+          "atomic number 53",
+          "ace",
+          "single",
+          "unity"
+        ]
+      }
+    },
+    {
+      "word": "agouti",
+      "entry": {
+        "word": "agouti",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "agile long-legged rabbit-sized rodent of Central America and South America and the West Indies",
+            "example": "valued as food"
+          }
+        ],
+        "synonyms": [
+          "Dasyprocta aguti"
+        ]
+      }
+    },
+    {
+      "word": "anthurium",
+      "entry": {
+        "word": "anthurium",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "any of various tropical American plants cultivated for their showy foliage and flowers  "
+          }
+        ],
+        "synonyms": [
+          "tailflower",
+          "tail-flower"
+        ]
+      }
+    },
+    {
+      "word": "audiometric",
+      "entry": {
+        "word": "audiometric",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "of or relating to audiometry  "
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "brasilia",
+      "entry": {
+        "word": "brasilia",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "the capital of Brazil",
+            "example": "a city built on the central plateau and inaugurated in 1960"
+          }
+        ],
+        "synonyms": [
+          "Brazilian capital",
+          "capital of Brazil"
+        ]
+      }
+    },
+    {
+      "word": "carbamide",
+      "entry": {
+        "word": "carbamide",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "the chief solid component of mammalian urine",
+            "example": "synthesized from ammonia and carbon dioxide and used as fertilizer and in animal feed and in plastics"
+          }
+        ],
+        "synonyms": [
+          "urea"
+        ]
+      }
+    },
+    {
+      "word": "choleric",
+      "entry": {
+        "word": "choleric",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "easily moved to anger",
+            "example": "men of the choleric type take to kicking and smashing- H.G.Wells"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "quickly aroused to anger",
+            "example": "a hotheaded commander"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "characterized by anger",
+            "example": "a choleric outburst"
+          }
+        ],
+        "synonyms": [
+          "irascible",
+          "hotheaded",
+          "hot-tempered",
+          "quick-tempered",
+          "short-tempered"
+        ]
+      }
+    },
+    {
+      "word": "concede",
+      "entry": {
+        "word": "concede",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "admit (to a wrongdoing)",
+            "example": "She confessed that she had taken the money"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "be willing to concede",
+            "example": "I grant you this much"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "give over",
+            "example": "surrender or relinquish to the physical control of another"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "acknowledge defeat",
+            "example": "The candidate conceded after enough votes had come in to show that he would lose"
+          }
+        ],
+        "synonyms": [
+          "profess",
+          "confess",
+          "yield",
+          "grant",
+          "cede"
+        ]
+      }
+    },
+    {
+      "word": "crispy",
+      "entry": {
+        "word": "crispy",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "tender and brittle",
+            "example": "crisp potato chips"
+          }
+        ],
+        "synonyms": [
+          "crisp"
+        ]
+      }
+    },
+    {
+      "word": "deify",
+      "entry": {
+        "word": "deify",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "consider as a god or godlike",
+            "example": "These young men deify financial success"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "exalt to the position of a God",
+            "example": "the people deified their King"
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "displease",
+      "entry": {
+        "word": "displease",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "give displeasure to  "
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "everywhere",
+      "entry": {
+        "word": "everywhere",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "to or in any or all places",
+            "example": "You find fast food stores everywhere"
+          }
+        ],
+        "synonyms": [
+          "everyplace",
+          "all over"
+        ]
+      }
+    },
+    {
+      "word": "gangrenous",
+      "entry": {
+        "word": "gangrenous",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "suffering from tissue death  "
+          }
+        ],
+        "synonyms": [
+          "mortified"
+        ]
+      }
+    },
+    {
+      "word": "grouchy",
+      "entry": {
+        "word": "grouchy",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "annoyed and irritable  "
+          }
+        ],
+        "synonyms": [
+          "crabbed",
+          "crabby",
+          "cross",
+          "fussy",
+          "grumpy",
+          "bad-tempered",
+          "ill-tempered"
+        ]
+      }
+    },
+    {
+      "word": "ichthyology",
+      "entry": {
+        "word": "ichthyology",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "the branch of zoology that studies fishes  "
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "mailer",
+      "entry": {
+        "word": "mailer",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "United States writer (born in 1923)  "
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "a person who mails something  "
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "an advertisement that is sent by mail  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "a container for something to be mailed  "
+          }
+        ],
+        "synonyms": [
+          "Norman Mailer"
+        ]
+      }
+    },
+    {
+      "word": "multiple",
+      "entry": {
+        "word": "multiple",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "the product of a quantity by an integer",
+            "example": "36 is a multiple of 9"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "having or involving or consisting of more than one part or entity or individual",
+            "example": "multiple birth"
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "osaka",
+      "entry": {
+        "word": "osaka",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "port city on southern Honshu on Osaka Bay",
+            "example": "a commercial and industrial center of Japan"
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "placating",
+      "entry": {
+        "word": "placating",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "intended to pacify by acceding to demands or granting concessions",
+            "example": "the appeasing concessions to the Nazis at Munich"
+          }
+        ],
+        "synonyms": [
+          "appeasing(a)",
+          "placative",
+          "placatory"
+        ]
+      }
+    },
+    {
+      "word": "radially",
+      "entry": {
+        "word": "radially",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "in a radial manner",
+            "example": "an imaginative dispersal of the pews radially from the central focus of the pulpit"
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "reticent",
+      "entry": {
+        "word": "reticent",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "temperamentally disinclined to talk  "
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "cool and formal in manner  "
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "reluctant to draw attention to yourself  "
+          }
+        ],
+        "synonyms": [
+          "untalkative",
+          "restrained",
+          "unemotional",
+          "self-effacing",
+          "retiring"
+        ]
+      }
+    },
+    {
+      "word": "saprophyte",
+      "entry": {
+        "word": "saprophyte",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "an organism that feeds on dead organic matter especially a fungus or bacterium  "
+          }
+        ],
+        "synonyms": [
+          "saprophytic organism"
+        ]
+      }
+    },
+    {
+      "word": "smut",
+      "entry": {
+        "word": "smut",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "verb",
+            "definition": "make obscene",
+            "example": "This line in the play smuts the entire act"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "noun",
+            "definition": "a black colloidal substance consisting wholly or principally of amorphous carbon and used to make pigments and ink  "
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "verb",
+            "definition": "stain with a dirty substance, such as soot  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "noun",
+            "definition": "destructive diseases of plants (especially cereal grasses) caused by fungi that produce black powdery masses of spores  "
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "verb",
+            "definition": "become affected with smut",
+            "example": "the corn smutted and could not be eaten"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "noun",
+            "definition": "any fungus of the order Ustilaginales  "
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "verb",
+            "definition": "affect with smut or mildew, as of a crop such as corn  "
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "noun",
+            "definition": "an offensive or indecent word or phrase  "
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "creative activity (writing or pictures or films etc.) of no literary or artistic value other than to stimulate sexual desire  "
+          }
+        ],
+        "synonyms": [
+          "carbon black",
+          "lampblack",
+          "soot",
+          "crock",
+          "smut fungus",
+          "obscenity",
+          "vulgarism",
+          "filth",
+          "dirty word",
+          "pornography",
+          "porno",
+          "porn"
+        ]
+      }
+    },
+    {
+      "word": "thirdly",
+      "entry": {
+        "word": "thirdly",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adverb",
+            "definition": "in the third place",
+            "example": "third we must consider unemployment"
+          }
+        ],
+        "synonyms": [
+          "third"
+        ]
+      }
+    },
+    {
+      "word": "trophic",
+      "entry": {
+        "word": "trophic",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "of or relating to nutrition",
+            "example": "a trophic level on the food chain"
+          }
+        ],
+        "synonyms": []
+      }
+    },
+    {
+      "word": "wing-shaped",
+      "entry": {
+        "word": "wing-shaped",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "having or resembling wings  "
+          }
+        ],
+        "synonyms": [
+          "alar",
+          "alary",
+          "aliform"
+        ]
+      }
+    },
+    {
+      "word": "Address",
+      "entry": {
+        "word": "address",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "(computer science) the code that identifies where a piece of information is stored  "
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "verb",
+            "definition": "speak to",
+            "example": "He addressed the crowd outside the window"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "noun",
+            "definition": "the place where a person or organization can be found or communicated with  "
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "verb",
+            "definition": "give a speech to",
+            "example": "The chairman addressed the board of trustees"
+          },
+          {
+            "senseId": "s4",
+            "partOfSpeech": "noun",
+            "definition": "the act of delivering a formal spoken communication to an audience",
+            "example": "he listened to an address on minor Roman poets"
+          },
+          {
+            "senseId": "s5",
+            "partOfSpeech": "verb",
+            "definition": "put an address on (an envelope)  "
+          },
+          {
+            "senseId": "s6",
+            "partOfSpeech": "noun",
+            "definition": "the manner of speaking to another individual",
+            "example": "he failed in his manner of address to the captain"
+          },
+          {
+            "senseId": "s7",
+            "partOfSpeech": "verb",
+            "definition": "direct a question at someone  "
+          },
+          {
+            "senseId": "s8",
+            "partOfSpeech": "noun",
+            "definition": "a sign in front of a house or business carrying the conventional form by which its location is described  "
+          },
+          {
+            "senseId": "s9",
+            "partOfSpeech": "verb",
+            "definition": "address or apply oneself to something, direct one's efforts towards something, such as a question  "
+          },
+          {
+            "senseId": "s10",
+            "partOfSpeech": "noun",
+            "definition": "written directions for finding some location",
+            "example": "written on letters or packages that are to be delivered to that location"
+          },
+          {
+            "senseId": "s11",
+            "partOfSpeech": "verb",
+            "definition": "greet, as with a prescribed form, title, or name",
+            "example": "He always addresses me with `Sir'"
+          }
+        ],
+        "synonyms": [
+          "computer address",
+          "reference",
+          "speech",
+          "destination",
+          "name and address",
+          "savoir-faire",
+          "turn to",
+          "speak",
+          "direct",
+          "call",
+          "cover",
+          "treat"
+        ]
+      }
+    },
+    {
+      "word": "ROBUST",
+      "entry": {
+        "word": "robust",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "adjective",
+            "definition": "sturdy and strong in form, constitution, or construction",
+            "example": "a robust body"
+          },
+          {
+            "senseId": "s1",
+            "partOfSpeech": "adjective",
+            "definition": "marked by richness and fullness of flavor",
+            "example": "a rich ruby port"
+          },
+          {
+            "senseId": "s2",
+            "partOfSpeech": "adjective",
+            "definition": "strong enough to withstand or overcome intellectual challenges or adversity",
+            "example": "the experiment yielded robust results"
+          },
+          {
+            "senseId": "s3",
+            "partOfSpeech": "adjective",
+            "definition": "rough and crude",
+            "example": "a robust tale"
+          }
+        ],
+        "synonyms": [
+          "full-bodied",
+          "racy",
+          "rich"
+        ]
+      }
+    },
+    {
+      "word": "ice cream",
+      "entry": {
+        "word": "ice cream",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "frozen dessert containing cream and sugar and flavoring  "
+          }
+        ],
+        "synonyms": [
+          "icecream"
+        ]
+      }
+    },
+    {
+      "word": "ice  \t cream",
+      "entry": {
+        "word": "ice  \t cream",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "frozen dessert containing cream and sugar and flavoring  "
+          }
+        ],
+        "synonyms": [
+          "ice cream",
+          "icecream"
+        ]
+      }
+    },
+    {
+      "word": "ice_cream",
+      "entry": {
+        "word": "ice_cream",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "frozen dessert containing cream and sugar and flavoring  "
+          }
+        ],
+        "synonyms": [
+          "ice cream",
+          "icecream"
+        ]
+      }
+    },
+    {
+      "word": "",
+      "entry": null
+    },
+    {
+      "word": " ",
+      "entry": null
+    },
+    {
+      "word": "zzyzx",
+      "entry": null
+    },
+    {
+      "word": "qq",
+      "entry": null
+    },
+    {
+      "word": "addres",
+      "entry": null
+    },
+    {
+      "word": "address ",
+      "entry": null
+    },
+    {
+      "word": "the",
+      "entry": null
+    },
+    {
+      "word": "naïve",
+      "entry": null
+    },
+    {
+      "word": "constructor",
+      "entry": {
+        "word": "constructor",
+        "senses": [
+          {
+            "senseId": "s0",
+            "partOfSpeech": "noun",
+            "definition": "someone who contracts for and supervises construction (as of a building)  "
+          }
+        ],
+        "synonyms": [
+          "builder"
+        ]
+      }
+    },
+    {
+      "word": "__proto__",
+      "entry": null
+    },
+    {
+      "word": "日本",
+      "entry": null
+    }
+  ],
+  "pickPronunciation": [
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ubiquitous-au.mp3"
+            },
+            {
+              "text": "/juːˈbɪk.wə.təs/",
+              "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ubiquitous-uk.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/juːˈbɪk.wə.təs/",
+        "audioUrl": "https://api.dictionaryapi.dev/media/pronunciations/en/ubiquitous-uk.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetic": "/ˈɒbfəskeɪt/",
+          "phonetics": [
+            {
+              "text": "/ˈɒbfəskeɪt/",
+              "audio": ""
+            },
+            {
+              "text": "/ˈɑːbfəskeɪt/",
+              "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/obfuscate-us.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/ˈɑːbfəskeɪt/",
+        "audioUrl": "https://api.dictionaryapi.dev/media/pronunciations/en/obfuscate-us.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "text": "/au/",
+              "audio": "https://example.com/word-au.mp3"
+            },
+            {
+              "text": "/uk/",
+              "audio": "https://example.com/word-uk.mp3"
+            },
+            {
+              "text": "/us/",
+              "audio": "https://example.com/word-us.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/us/",
+        "audioUrl": "https://example.com/word-us.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "text": "/au/",
+              "audio": "https://example.com/word-au.mp3"
+            }
+          ]
+        },
+        {
+          "phonetics": [
+            {
+              "text": "/uk/",
+              "audio": "https://example.com/word-uk.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/uk/",
+        "audioUrl": "https://example.com/word-uk.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetic": "/top/",
+          "phonetics": [
+            {
+              "text": "/silent/"
+            },
+            {
+              "audio": "https://example.com/one.mp3"
+            },
+            {
+              "text": "/two/",
+              "audio": "https://example.com/two.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/top/",
+        "audioUrl": "https://example.com/one.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "text": "/first/"
+            },
+            {
+              "audio": "https://example.com/word-us.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/first/",
+        "audioUrl": "https://example.com/word-us.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "https://example.com/word-us.mp3"
+            }
+          ]
+        },
+        {
+          "phonetic": "  /second entry/  "
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/second entry/",
+        "audioUrl": "https://example.com/word-us.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "//ssl.gstatic.com/dictionary/lead.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": "https://ssl.gstatic.com/dictionary/lead.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "http://ssl.gstatic.com/dictionary/lead.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": "https://ssl.gstatic.com/dictionary/lead.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "HTTP://ssl.gstatic.com/dictionary/lead.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": "https://ssl.gstatic.com/dictionary/lead.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "  https://example.com/padded.mp3  "
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": "https://example.com/padded.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "ftp://example.com/x.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": null
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "HTTPS://example.com/x.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": null
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": [
+            {
+              "audio": "example.com/x.mp3"
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": null
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetic": "   ",
+          "phonetics": [
+            {
+              "text": "  ",
+              "audio": "https://example.com/a.mp3"
+            },
+            {
+              "text": " /later/ "
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/later/",
+        "audioUrl": "https://example.com/a.mp3"
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetic": "/ˈɒbfəskeɪt/",
+          "phonetics": [
+            {
+              "audio": ""
+            }
+          ]
+        }
+      ],
+      "pronunciation": {
+        "ipa": "/ˈɒbfəskeɪt/",
+        "audioUrl": null
+      }
+    },
+    {
+      "entries": [
+        {
+          "phonetics": []
+        }
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": null
+      }
+    },
+    {
+      "entries": [
+        {}
+      ],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": null
+      }
+    },
+    {
+      "entries": [],
+      "pronunciation": {
+        "ipa": null,
+        "audioUrl": null
+      }
+    }
+  ]
+}

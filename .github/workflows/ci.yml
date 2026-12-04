@@ -86,6 +86,11 @@ jobs:
 
       - run: go vet ./...
 
+      # The dictionary tests read the real database; without it they fail here
+      # instead of skipping.
+      - name: Download WordNet
+        run: go run ./cmd/wordnet-fetch
+
       - run: go test -race ./...
 
 # Playwright is deliberately absent. Its most valuable tests need

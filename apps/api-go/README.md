@@ -13,8 +13,8 @@ Go 1.24 or newer. Two dependencies: the Redis client, and `uniseg` for Unicode s
 
 ## How "the same way" is checked
 
-Two recorded files at the repository root, both written by tests in
-`apps/api` and both replayed here. See `contract/README.md`.
+Three recorded files at the repository root, all written by tests in
+`apps/api` and all replayed here. See `contract/README.md`.
 
 - `contract/fixtures.json` is every answer the Hono API gives over HTTP, with
   the model SDK stubbed. `internal/app/contract_test.go` replays it against
@@ -25,6 +25,10 @@ Two recorded files at the repository root, both written by tests in
   sentence splitting, span location, request validation, the lesson units.
   This service has its own copy of that logic, and `internal/text`,
   `internal/schema` and `internal/lesson` are tested against the record.
+- `contract/dictionary.json` is what the dictionary answers: the WordNet entry
+  for 82 words and the pronunciation read out of 19 Free Dictionary payloads.
+  `internal/wordnet` and `internal/dictionary` are tested against it, and
+  against the entries the card evals use in `evals/datasets/dictionary.json`.
 
 ## What is here
 
@@ -36,6 +40,9 @@ Two recorded files at the repository root, both written by tests in
 | `internal/text` | Sentence splitting, span location and which word a change teaches, answering as the web app's JavaScript does. |
 | `internal/schema` | The shape of every request, and the refusals for bodies that do not fit. |
 | `internal/lesson` | The daily lesson's units and questions. |
+| `internal/wordnet` | Reads a word's senses and synonyms out of the WordNet files on disk. |
+| `internal/dictionary` | The lookup a word card is built on: WordNet senses, and pronunciation from Free Dictionary, each cached for a day. |
+| `cmd/wordnet-fetch` | Downloads the WordNet files. |
 | `internal/validate` | The checks the schemas are built from, refusing in the words the web app already shows. |
 | `internal/auth` | Who is calling: the token check, and the optional sign-in lock. |
 | `internal/ratelimit` | Per-address request limits. |
@@ -66,8 +73,11 @@ any chunk size, they produce the same preview lines the Hono API sent.
 Not checked yet: the stream reader against a live provider. Its tests use
 streams written from the providers' documented formats, not captured ones.
 
-Still to port, in order: the dictionary; the request side of the model client;
-then the services.
+The dictionary is built and tested but not behind a route yet; `/card` will
+use it, and `cmd/api` does not open WordNet until then.
+
+Still to port, in order: the request side of the model client; then the
+services.
 
 ## Where Go and JavaScript differ
 
@@ -83,6 +93,33 @@ computes, so `internal/text` has to agree with JavaScript exactly:
 Beyond the recorded cases, each of these was compared against the TypeScript
 on random input (200,000 texts for sentence splitting, 60,000 each for the
 rest) with no differences.
+
+## WordNet
+
+Word senses come from the WordNet database, read off local disk. The files are
+27 MB and are not in the repository:
+
+```bash
+go run ./cmd/wordnet-fetch
+```
+
+That downloads the same `wordnet-db` release the TypeScript API installs,
+checks it against the checksum in `pnpm-lock.yaml`, and unpacks it into
+`wordnet/`. The tests look in `WORDNET_DIR`, then `wordnet/`, then the copy
+under `node_modules` from `pnpm install`; with none of them they are skipped
+locally and fail in CI.
+
+The TypeScript API reads WordNet through `wordpos`, which reads four files at
+once and lists a word's parts of speech in the order the reads finish. This
+reader gives the order that produces, fewest reads first. Compared over all
+83,253 single words in WordNet against three TypeScript runs, it matched every
+run for 83,183 of them. For the other 70 the TypeScript runs disagreed with
+each other, because two files tie and the order is a race there; this reader
+matched one of the runs and gives the same answer every time.
+
+When a data file does not hold what the index points at, the TypeScript API
+drops that part of speech and carries on. This reader reports the lookup as
+unavailable instead.
 
 ## Tests that need Redis
 
