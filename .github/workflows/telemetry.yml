@@ -39,7 +39,7 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     # A fork has no API to read and no business writing here.
-    if: github.repository == 'JohnCarl-30/auto-learn'
+    if: github.repository == 'dyeyyyccc/auto-learn'
     steps:
       - uses: actions/checkout@v7
 
