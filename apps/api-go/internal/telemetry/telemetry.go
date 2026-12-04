@@ -201,10 +201,3 @@ func (c *Counters) Record(event string) (ok bool) {
 	}
 	return ok
 }
-
-// Events are the outcomes a browser may report, in the order the web app's
-// schema lists them. The order is part of the refusal message.
-var Events = []string{
-	"suggestion_accepted", "suggestion_rejected", "drill_started", "drill_finished",
-	"word_recalled", "word_forgotten", "said_back_matched", "said_back_missed",
-}

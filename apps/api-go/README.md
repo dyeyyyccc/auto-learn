@@ -9,17 +9,22 @@ go run ./cmd/api      # http://localhost:3001, or $PORT
 go test ./...
 ```
 
-Go 1.24 or newer. One dependency: the Redis client.
+Go 1.24 or newer. Two dependencies: the Redis client, and `uniseg` for Unicode sentence boundaries.
 
 ## How "the same way" is checked
 
-`contract/fixtures.json` at the repository root is every answer the Hono API
-gives, recorded with the model SDK stubbed. `internal/app/contract_test.go`
-replays it against this service and compares status, headers and body.
+Two recorded files at the repository root, both written by tests in
+`apps/api` and both replayed here. See `contract/README.md`.
 
-A case runs once every route it touches is ported; the rest are skipped by
-name, so `go test ./internal/app -v` is the list of what remains. See
-`contract/README.md` for how the file is recorded.
+- `contract/fixtures.json` is every answer the Hono API gives over HTTP, with
+  the model SDK stubbed. `internal/app/contract_test.go` replays it against
+  this service and compares status, headers and body. A case runs once every
+  route it touches is ported; the rest are skipped by name, so
+  `go test ./internal/app -v` is the list of what remains.
+- `contract/shared.json` is what the logic shared with the web app answers:
+  sentence splitting, span location, request validation, the lesson units.
+  This service has its own copy of that logic, and `internal/text`,
+  `internal/schema` and `internal/lesson` are tested against the record.
 
 ## What is here
 
@@ -28,7 +33,10 @@ name, so `go test ./internal/app -v` is the list of what remains. See
 | `cmd/api` | The server: port, graceful shutdown. |
 | `internal/app` | Route wiring, and the contract test. |
 | `internal/httpx` | Error shapes, JSON, CORS, the body limit, the NDJSON writer. |
-| `internal/validate` | Request validation, refusing in the words the web app already shows. |
+| `internal/text` | Sentence splitting, span location and which word a change teaches, answering as the web app's JavaScript does. |
+| `internal/schema` | The shape of every request, and the refusals for bodies that do not fit. |
+| `internal/lesson` | The daily lesson's units and questions. |
+| `internal/validate` | The checks the schemas are built from, refusing in the words the web app already shows. |
 | `internal/auth` | Who is calling: the token check, and the optional sign-in lock. |
 | `internal/ratelimit` | Per-address request limits. |
 | `internal/session` | Where a proposal is kept between `/propose` and `/card`: memory, or Redis. |
@@ -58,8 +66,23 @@ any chunk size, they produce the same preview lines the Hono API sent.
 Not checked yet: the stream reader against a live provider. Its tests use
 streams written from the providers' documented formats, not captured ones.
 
-Still to port, in order: the shared validation and text logic; the dictionary;
-the request side of the model client; then the services.
+Still to port, in order: the dictionary; the request side of the model client;
+then the services.
+
+## Where Go and JavaScript differ
+
+The browser counts sentences as you type and slices them at offsets this API
+computes, so `internal/text` has to agree with JavaScript exactly:
+
+- Offsets and lengths count UTF-16 code units, so an emoji is two.
+- Whitespace is JavaScript's set, which differs from Go's in two characters.
+- Sentences follow the Unicode rules as JavaScript's `Intl.Segmenter` applies
+  them. The segmentation library used here carries slightly older tables, so
+  two rules are applied on top of it; `sentences.go` says which.
+
+Beyond the recorded cases, each of these was compared against the TypeScript
+on random input (200,000 texts for sentence splitting, 60,000 each for the
+rest) with no differences.
 
 ## Tests that need Redis
 

@@ -8,6 +8,7 @@ import (
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/auth"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/httpx"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/ratelimit"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/schema"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/session"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/telemetry"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/validate"
@@ -108,16 +109,12 @@ func (a *app) telemetryEvent(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	object, err := validate.Object(body)
-	if err != nil {
-		return err
-	}
-	event, err := validate.Enum(validate.Field(object, "event"), telemetry.Events)
+	request, err := schema.ParseTelemetryEvent(body)
 	if err != nil {
 		return err
 	}
 
-	a.telemetry.Record(event)
+	a.telemetry.Record(request.Event)
 	w.WriteHeader(http.StatusNoContent)
 	return nil
 }

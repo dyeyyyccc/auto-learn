@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/llm"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/schema"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/telemetry"
 )
 
@@ -80,7 +81,7 @@ func TestTurnCountsTheUnreviewedSeparately(t *testing.T) {
 
 func TestRecordKnowsEveryEventItLists(t *testing.T) {
 	c := telemetry.New()
-	for _, event := range telemetry.Events {
+	for _, event := range schema.TelemetryEvents {
 		if !c.Record(event) {
 			t.Errorf("%s is listed and not recorded", event)
 		}
