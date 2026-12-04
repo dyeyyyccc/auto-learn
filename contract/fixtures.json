@@ -1485,7 +1485,7 @@
                         "type": "typo",
                         "original": "polcy",
                         "replacement": "policy",
-                        "reason": "Mis"
+                        "reason": "Misspelling."
                       },
                       {
                         "type": "word-choice",
@@ -2204,6 +2204,535 @@
       ]
     },
     {
+      "name": "card: a word-choice gate releases a full card, and reopening it is free",
+      "model": {
+        "generateObject": [
+          {
+            "object": {
+              "sentences": [
+                {
+                  "index": 0,
+                  "edits": [
+                    {
+                      "type": "typo",
+                      "original": "polcy",
+                      "replacement": "policy",
+                      "reason": "Misspelling."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "big",
+                      "replacement": "substantial",
+                      "reason": "More precise."
+                    },
+                    {
+                      "type": "grammar",
+                      "original": "effect on outcome",
+                      "replacement": "effect on outcomes",
+                      "reason": "Plural: several outcomes were measured."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "not in the sentence",
+                      "replacement": "anything",
+                      "reason": "Cannot be located, so it is dropped."
+                    }
+                  ]
+                }
+              ]
+            },
+            "usage": {
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "inputTokenDetails": {
+                "cacheReadTokens": 1000
+              }
+            }
+          },
+          {
+            "object": {
+              "senseId": "s1",
+              "partOfSpeech": "adjective",
+              "definition": "Large enough to matter.",
+              "synonyms": [
+                {
+                  "word": "considerable",
+                  "nuance": "stresses amount"
+                },
+                {
+                  "word": "significant",
+                  "nuance": "stresses importance"
+                }
+              ],
+              "useCases": [
+                "A substantial effect.",
+                "A substantial body of work."
+              ],
+              "register": "formal",
+              "whyHere": "It says how large the effect was.",
+              "alternative": "considerable"
+            },
+            "usage": {
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "inputTokenDetails": {
+                "cacheReadTokens": 1000
+              }
+            }
+          },
+          {
+            "object": {
+              "senseId": "s99",
+              "partOfSpeech": "adjective",
+              "definition": "Large enough to matter.",
+              "synonyms": [
+                {
+                  "word": "considerable",
+                  "nuance": "stresses amount"
+                },
+                {
+                  "word": "significant",
+                  "nuance": "stresses importance"
+                }
+              ],
+              "useCases": [
+                "A substantial effect.",
+                "A substantial body of work."
+              ],
+              "register": "formal",
+              "whyHere": "It says how large the effect was.",
+              "alternative": "considerable"
+            }
+          }
+        ],
+        "streamObject": [
+          {
+            "partials": [
+              {
+                "senseId": "s0"
+              },
+              {
+                "senseId": "s0",
+                "partOfSpeech": "no"
+              },
+              {
+                "senseId": "s0",
+                "partOfSpeech": "noun",
+                "definition": "a plan of"
+              },
+              {
+                "senseId": "s0",
+                "partOfSpeech": "noun",
+                "definition": "a plan of action",
+                "synonyms": [
+                  {
+                    "word": "strategy",
+                    "nuance": "broader"
+                  }
+                ]
+              },
+              {
+                "senseId": "s0",
+                "partOfSpeech": "noun",
+                "definition": "a plan of action",
+                "synonyms": [
+                  {
+                    "word": "strategy",
+                    "nuance": "broader"
+                  },
+                  {
+                    "word": "guideline",
+                    "nuance": "softer"
+                  }
+                ],
+                "useCases": [
+                  "The policy changed."
+                ]
+              },
+              {
+                "senseId": "s0",
+                "partOfSpeech": "noun",
+                "definition": "a plan of action",
+                "synonyms": [
+                  {
+                    "word": "strategy",
+                    "nuance": "broader"
+                  },
+                  {
+                    "word": "guideline",
+                    "nuance": "softer"
+                  }
+                ],
+                "useCases": [
+                  "The policy changed.",
+                  "A new policy."
+                ],
+                "register": "neu"
+              }
+            ],
+            "object": {
+              "senseId": "s0",
+              "partOfSpeech": "noun",
+              "definition": "a plan of action",
+              "synonyms": [
+                {
+                  "word": "strategy",
+                  "nuance": "broader"
+                },
+                {
+                  "word": "guideline",
+                  "nuance": "softer"
+                }
+              ],
+              "useCases": [
+                "The policy changed.",
+                "A new policy."
+              ],
+              "register": "neutral",
+              "whyHere": "It is the subject of the sentence.",
+              "alternative": null
+            },
+            "usage": {
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "inputTokenDetails": {
+                "cacheReadTokens": 1000
+              }
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {
+              "text": "The polcy had a big effect on outcome.",
+              "option": "academic"
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "sessionId": "<uuid>",
+              "sentences": [
+                {
+                  "index": 0,
+                  "original": "The polcy had a big effect on outcome.",
+                  "text": "The policy had a big effect on outcome.",
+                  "silentFixes": [
+                    {
+                      "id": "<uuid>",
+                      "type": "typo",
+                      "original": "polcy",
+                      "replacement": "policy",
+                      "start": 4,
+                      "end": 10,
+                      "note": "Misspelling."
+                    }
+                  ],
+                  "gated": [
+                    {
+                      "id": "<uuid>",
+                      "type": "word-choice",
+                      "original": "big",
+                      "start": 17,
+                      "end": 20,
+                      "teaser": "stronger word available"
+                    },
+                    {
+                      "id": "<uuid>",
+                      "type": "grammar",
+                      "original": "effect on outcome",
+                      "start": 21,
+                      "end": 38,
+                      "teaser": "grammar fix available"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "suggestion",
+              "sessionId": "$0.sessionId",
+              "suggestionId": "$0.sentences.0.gated.0.id"
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "kind": "card",
+              "card": {
+                "word": "substantial",
+                "lemma": "substantial",
+                "partOfSpeech": "adjective",
+                "definition": "Large enough to matter.",
+                "senseId": "s1",
+                "synonyms": [
+                  {
+                    "word": "considerable",
+                    "nuance": "stresses amount"
+                  },
+                  {
+                    "word": "significant",
+                    "nuance": "stresses importance"
+                  }
+                ],
+                "useCases": [
+                  "A substantial effect.",
+                  "A substantial body of work."
+                ],
+                "register": "formal",
+                "whyHere": "It says how large the effect was.",
+                "pronunciation": {
+                  "ipa": null,
+                  "audioUrl": null
+                }
+              },
+              "replacement": "substantial",
+              "alternative": "considerable"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "suggestion",
+              "sessionId": "$0.sessionId",
+              "suggestionId": "$0.sentences.0.gated.0.id"
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "kind": "card",
+              "card": {
+                "word": "substantial",
+                "lemma": "substantial",
+                "partOfSpeech": "adjective",
+                "definition": "Large enough to matter.",
+                "senseId": "s1",
+                "synonyms": [
+                  {
+                    "word": "considerable",
+                    "nuance": "stresses amount"
+                  },
+                  {
+                    "word": "significant",
+                    "nuance": "stresses importance"
+                  }
+                ],
+                "useCases": [
+                  "A substantial effect.",
+                  "A substantial body of work."
+                ],
+                "register": "formal",
+                "whyHere": "It says how large the effect was.",
+                "pronunciation": {
+                  "ipa": null,
+                  "audioUrl": null
+                }
+              },
+              "replacement": "substantial",
+              "alternative": "considerable"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card/stream",
+            "json": {
+              "kind": "lookup",
+              "sessionId": "$0.sessionId",
+              "sentenceIndex": 0,
+              "word": "policy"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/x-ndjson; charset=utf-8",
+              "cache-control": "no-cache, no-transform",
+              "x-accel-buffering": "no",
+              "vary": "Origin"
+            },
+            "lines": [
+              {
+                "kind": "definition",
+                "word": "policy",
+                "partOfSpeech": "noun",
+                "definition": "a plan of action"
+              },
+              {
+                "kind": "synonym",
+                "word": "strategy",
+                "nuance": "broader"
+              },
+              {
+                "kind": "synonym",
+                "word": "guideline",
+                "nuance": "softer"
+              },
+              {
+                "kind": "example",
+                "text": "The policy changed."
+              },
+              {
+                "kind": "example",
+                "text": "A new policy."
+              },
+              {
+                "kind": "done",
+                "response": {
+                  "kind": "card",
+                  "card": {
+                    "word": "policy",
+                    "lemma": "policy",
+                    "partOfSpeech": "noun",
+                    "definition": "a plan of action",
+                    "senseId": "s0",
+                    "synonyms": [
+                      {
+                        "word": "strategy",
+                        "nuance": "broader"
+                      },
+                      {
+                        "word": "guideline",
+                        "nuance": "softer"
+                      }
+                    ],
+                    "useCases": [
+                      "The policy changed.",
+                      "A new policy."
+                    ],
+                    "register": "neutral",
+                    "whyHere": null,
+                    "pronunciation": {
+                      "ipa": null,
+                      "audioUrl": null
+                    }
+                  },
+                  "replacement": null,
+                  "alternative": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "lookup",
+              "sessionId": "$0.sessionId",
+              "sentenceIndex": 0,
+              "word": "effect"
+            }
+          },
+          "response": {
+            "status": 502,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "upstream_failed",
+              "message": "The model picked a meaning that was not on offer."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "lookup",
+              "sessionId": "$0.sessionId",
+              "sentenceIndex": 0,
+              "word": "polic"
+            }
+          },
+          "response": {
+            "status": 422,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "no_dictionary_entry",
+              "message": "I couldn't find \"polic\" in the dictionary, so I won't guess at what it means."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 1,
+              "overflowAttempts": 0,
+              "cardsRequested": 5,
+              "cardsDelivered": 3,
+              "cardsFailed": 2,
+              "editsDropped": 1,
+              "notesOpened": 0,
+              "lookups": 3,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 3600,
+              "cachedInputTokens": 3000,
+              "outputTokens": 450,
+              "spendUsd": 0.0072,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "converse: answers with a reply and a gated review",
       "model": {
         "generateText": [
@@ -2775,6 +3304,141 @@
       ]
     },
     {
+      "name": "converse word: offers a word only with the meaning the dictionary gives it",
+      "model": {
+        "generateText": [
+          {
+            "text": " \"Ubiquitous.\" is a good one"
+          },
+          {
+            "text": "Ubiquitous"
+          },
+          {
+            "text": "zzyzxq"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse/word",
+            "json": {
+              "scenario": "seminar",
+              "known": []
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "word": {
+                "word": "ubiquitous",
+                "definition": "being present everywhere at once  "
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse/word",
+            "json": {
+              "scenario": "seminar",
+              "known": [
+                "ubiquitous"
+              ]
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "word": null
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse/word",
+            "json": {
+              "scenario": "seminar",
+              "known": []
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "word": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lesson word: adds how the word is said",
+      "model": {
+        "generateText": [
+          {
+            "text": "ubiquitous"
+          }
+        ]
+      },
+      "pronunciation": [
+        {
+          "phonetics": [
+            {
+              "audio": "https://example.test/ubiquitous-au.mp3"
+            },
+            {
+              "text": "/juːˈbɪk.wə.təs/",
+              "audio": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/word",
+            "json": {
+              "unit": 1,
+              "known": []
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "word": {
+                "word": "ubiquitous",
+                "definition": "being present everywhere at once  ",
+                "pronunciation": {
+                  "ipa": "/juːˈbɪk.wə.təs/",
+                  "audioUrl": "https://example.test/ubiquitous-au.mp3"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "lesson word: answers with no word when the model is down",
       "model": {
         "generateText": [
@@ -2815,7 +3479,7 @@
         "generateSpeech": [
           {
             "audio": {
-              "base64": "bGlzdGVu",
+              "base64": "//uQAGxpc3Rlbg==",
               "mediaType": "audio/mpeg"
             }
           }
@@ -2836,7 +3500,7 @@
             },
             "json": {
               "word": "ubiquitous",
-              "audio": "bGlzdGVu",
+              "audio": "//uQAGxpc3Rlbg==",
               "mediaType": "audio/mpeg"
             }
           }
@@ -2855,7 +3519,7 @@
             },
             "json": {
               "word": "ubiquitous",
-              "audio": "bGlzdGVu",
+              "audio": "//uQAGxpc3Rlbg==",
               "mediaType": "audio/mpeg"
             }
           }
@@ -3053,7 +3717,7 @@
         "generateSpeech": [
           {
             "audio": {
-              "base64": "cmVwbHk=",
+              "base64": "//uQAHJlcGx5",
               "mediaType": "audio/mpeg"
             }
           }
@@ -3075,7 +3739,7 @@
               "vary": "Origin"
             },
             "json": {
-              "audio": "cmVwbHk=",
+              "audio": "//uQAHJlcGx5",
               "mediaType": "audio/mpeg"
             }
           }

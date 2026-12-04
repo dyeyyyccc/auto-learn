@@ -56,6 +56,11 @@ export interface StepSpec {
 export interface ModelStubs {
   generateObject?: Array<{ object: unknown; usage?: unknown } | Failure>;
   generateText?: Array<{ text: string; usage?: unknown } | Failure>;
+  /**
+   * `partials` are the object as it stood at moments during the stream, so
+   * each must be the finished object cut short: the Go replay sends them as
+   * text and cannot produce anything else.
+   */
   streamObject?: Array<
     { partials: unknown[]; object: unknown; usage?: unknown } | Failure
   >;
@@ -73,6 +78,11 @@ export interface CaseSpec {
   /** Set for the case and removed after it. */
   env?: Record<string, string>;
   model?: ModelStubs;
+  /**
+   * What the Free Dictionary answers when asked how a word is said. Without
+   * it the dictionary is unreachable, and every pronunciation is empty.
+   */
+  pronunciation?: unknown;
   /** Sent in order against one fresh app, so later steps see earlier ones. */
   steps: StepSpec[];
 }
@@ -131,6 +141,33 @@ const usage = {
   inputTokens: 1200,
   outputTokens: 150,
   inputTokenDetails: { cacheReadTokens: 1000 },
+};
+
+const substantialCard = {
+  senseId: 's1',
+  partOfSpeech: 'adjective',
+  definition: 'Large enough to matter.',
+  synonyms: [
+    { word: 'considerable', nuance: 'stresses amount' },
+    { word: 'significant', nuance: 'stresses importance' },
+  ],
+  useCases: ['A substantial effect.', 'A substantial body of work.'],
+  register: 'formal',
+  whyHere: 'It says how large the effect was.',
+  alternative: 'considerable',
+};
+const policyCard = {
+  senseId: 's0',
+  partOfSpeech: 'noun',
+  definition: 'a plan of action',
+  synonyms: [
+    { word: 'strategy', nuance: 'broader' },
+    { word: 'guideline', nuance: 'softer' },
+  ],
+  useCases: ['The policy changed.', 'A new policy.'],
+  register: 'neutral',
+  whyHere: 'It is the subject of the sentence.',
+  alternative: null,
 };
 
 const turn = {
@@ -445,12 +482,7 @@ export const CASES: CaseSpec[] = [
                 {
                   index: 0,
                   edits: [
-                    {
-                      type: 'typo',
-                      original: 'polcy',
-                      replacement: 'policy',
-                      reason: 'Mis',
-                    },
+                    bigEffect.sentences[0].edits[0],
                     { type: 'word-choice', original: 'bi' },
                   ],
                 },
@@ -559,6 +591,91 @@ export const CASES: CaseSpec[] = [
     ],
   },
 
+  {
+    name: 'card: a word-choice gate releases a full card, and reopening it is free',
+    model: {
+      generateObject: [
+        { object: bigEffect, usage },
+        { object: substantialCard, usage },
+        // Grounded in a sense the dictionary never offered.
+        { object: { ...substantialCard, senseId: 's99' } },
+      ],
+      streamObject: [
+        {
+          partials: [
+            { senseId: 's0' },
+            { senseId: 's0', partOfSpeech: 'no' },
+            { senseId: 's0', partOfSpeech: 'noun', definition: 'a plan of' },
+            {
+              senseId: 's0',
+              partOfSpeech: 'noun',
+              definition: 'a plan of action',
+              synonyms: [{ word: 'strategy', nuance: 'broader' }],
+            },
+            {
+              senseId: 's0',
+              partOfSpeech: 'noun',
+              definition: 'a plan of action',
+              synonyms: [
+                { word: 'strategy', nuance: 'broader' },
+                { word: 'guideline', nuance: 'softer' },
+              ],
+              useCases: ['The policy changed.'],
+            },
+            {
+              senseId: 's0',
+              partOfSpeech: 'noun',
+              definition: 'a plan of action',
+              synonyms: [
+                { word: 'strategy', nuance: 'broader' },
+                { word: 'guideline', nuance: 'softer' },
+              ],
+              useCases: ['The policy changed.', 'A new policy.'],
+              register: 'neu',
+            },
+          ],
+          object: policyCard,
+          usage,
+        },
+      ],
+    },
+    steps: [
+      post('/propose', { text: bigEffectText, option: 'academic' }),
+      post('/card', {
+        kind: 'suggestion',
+        sessionId: '$0.sessionId',
+        suggestionId: '$0.sentences.0.gated.0.id',
+      }),
+      // The same word in the same sentence: served from memory, no model.
+      post('/card', {
+        kind: 'suggestion',
+        sessionId: '$0.sessionId',
+        suggestionId: '$0.sentences.0.gated.0.id',
+      }),
+      // A word the reader tapped: nothing to release, no "why here".
+      post('/card/stream', {
+        kind: 'lookup',
+        sessionId: '$0.sessionId',
+        sentenceIndex: 0,
+        word: 'policy',
+      }),
+      post('/card', {
+        kind: 'lookup',
+        sessionId: '$0.sessionId',
+        sentenceIndex: 0,
+        word: 'effect',
+      }),
+      // In the sentence, not in the dictionary: refused, never guessed at.
+      post('/card', {
+        kind: 'lookup',
+        sessionId: '$0.sessionId',
+        sentenceIndex: 0,
+        word: 'polic',
+      }),
+      get('/telemetry'),
+    ],
+  },
+
   // --- Converse ---------------------------------------------------------------
   {
     name: 'converse: answers with a reply and a gated review',
@@ -643,6 +760,36 @@ export const CASES: CaseSpec[] = [
     steps: [post('/lesson/word', { unit: 0, known: [] })],
   },
   {
+    name: 'converse word: offers a word only with the meaning the dictionary gives it',
+    model: {
+      generateText: [
+        { text: ' "Ubiquitous." is a good one' },
+        // Already in the learner's bank.
+        { text: 'Ubiquitous' },
+        // Not a word the dictionary has.
+        { text: 'zzyzxq' },
+      ],
+    },
+    steps: [
+      post('/converse/word', { scenario: 'seminar', known: [] }),
+      post('/converse/word', { scenario: 'seminar', known: ['ubiquitous'] }),
+      post('/converse/word', { scenario: 'seminar', known: [] }),
+    ],
+  },
+  {
+    name: 'lesson word: adds how the word is said',
+    model: { generateText: [{ text: 'ubiquitous' }] },
+    pronunciation: [
+      {
+        phonetics: [
+          { audio: 'https://example.test/ubiquitous-au.mp3' },
+          { text: '/juːˈbɪk.wə.təs/', audio: '' },
+        ],
+      },
+    ],
+    steps: [post('/lesson/word', { unit: 1, known: [] })],
+  },
+  {
     name: 'lesson word: answers with no word when the model is down',
     model: { generateText: [{ error: 'down' }] },
     steps: [post('/lesson/word', { unit: 1, known: [] })],
@@ -654,7 +801,7 @@ export const CASES: CaseSpec[] = [
     env: { ELEVENLABS_VOICE_ID: 'voice-one' },
     model: {
       generateSpeech: [
-        { audio: { base64: 'bGlzdGVu', mediaType: 'audio/mpeg' } },
+        { audio: { base64: '//uQAGxpc3Rlbg==', mediaType: 'audio/mpeg' } },
       ],
     },
     steps: [
@@ -694,7 +841,7 @@ export const CASES: CaseSpec[] = [
     env: { VOICE_STUDIO_URL: 'http://localhost:3900/v1' },
     model: {
       generateSpeech: [
-        { audio: { base64: 'cmVwbHk=', mediaType: 'audio/mpeg' } },
+        { audio: { base64: '//uQAHJlcGx5', mediaType: 'audio/mpeg' } },
       ],
     },
     steps: [post('/speak', { text: 'Oh no, how many are left?' })],

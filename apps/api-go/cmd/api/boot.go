@@ -5,7 +5,9 @@ import (
 	"os"
 
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/auth"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/dictionary"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/session"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/wordnet"
 )
 
 // logBootState says once, when the process starts, what this deploy will and
@@ -73,4 +75,26 @@ func sessionStore() session.Store {
 	}
 	log.Print("[SessionStore] Sessions in Redis.")
 	return session.NewRedis(connection)
+}
+
+// words opens the dictionary: WordNet from WORDNET_DIR, or from wordnet/
+// beside the binary's working directory, where `go run ./cmd/wordnet-fetch`
+// puts it.
+//
+// A missing database warns and does not exit, for the same reason a missing
+// key does: everything that needs no dictionary still works, and a card asked
+// for meanwhile is told the dictionary cannot be reached, which is true.
+func words() *dictionary.Service {
+	dir := os.Getenv("WORDNET_DIR")
+	if dir == "" {
+		dir = "wordnet"
+	}
+	db, err := wordnet.Open(dir)
+	if err != nil {
+		log.Printf("[Dictionary] WordNet is not readable at %q, so word cards will fail: %v", dir, err)
+		log.Print("[Dictionary]   Run `go run ./cmd/wordnet-fetch`, or point WORDNET_DIR at the files.")
+		return dictionary.New(nil)
+	}
+	log.Printf("[Dictionary] WordNet open at %q.", dir)
+	return dictionary.New(db)
 }

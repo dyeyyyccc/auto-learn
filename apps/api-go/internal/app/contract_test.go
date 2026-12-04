@@ -17,32 +17,20 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/app"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/dictionary"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/llm"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/wordnet"
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/wordnet/wordnettest"
 )
 
 // The contract recorded from the Hono API in apps/api, replayed here. See
 // contract/README.md for what a case is and how the file is recorded.
 const fixturesPath = "../../../../contract/fixtures.json"
-
-// ported reports whether this service answers a request yet. A case runs
-// only when every step of it is ported; the rest are skipped by name, so the
-// test output is the list of what remains.
-//
-// Delete entries from the "not yet" side as routes land. When this function
-// returns true for everything, delete it.
-func ported(method, path string) bool {
-	if method == http.MethodOptions {
-		return true
-	}
-	switch path {
-	case "/health", "/nothing-here", "/telemetry", "/me":
-		return true
-	}
-	return false
-}
 
 // Every variable any case sets. Cleared for each case so one cannot leak
 // into the next, or in from the machine running the tests.
@@ -66,7 +54,9 @@ type contractCase struct {
 	Name  string            `json:"name"`
 	Env   map[string]string `json:"env"`
 	Model json.RawMessage   `json:"model"`
-	Steps []struct {
+	// What the Free Dictionary answers about pronunciation, if reachable.
+	Pronunciation json.RawMessage `json:"pronunciation"`
+	Steps         []struct {
 		Request  requestSpec  `json:"request"`
 		Repeat   int          `json:"repeat"`
 		Response responseSpec `json:"response"`
@@ -120,19 +110,40 @@ func TestContract(t *testing.T) {
 		t.Fatal("the contract has no cases")
 	}
 
-	ran := 0
 	for _, c := range fixtures.Cases {
-		t.Run(c.Name, func(t *testing.T) {
-			for _, step := range c.Steps {
-				if !ported(step.Request.Method, step.Request.Path) {
-					t.Skipf("not ported yet: %s %s", step.Request.Method, step.Request.Path)
-				}
-			}
-			ran++
-			playCase(t, c)
-		})
+		t.Run(c.Name, func(t *testing.T) { playCase(t, c) })
 	}
-	t.Logf("contract: %d of %d cases ported", ran, len(fixtures.Cases))
+}
+
+// usesDictionary reports whether a case asks WordNet anything. Only those
+// need the database, so only those are skipped on a machine without it.
+func usesDictionary(c contractCase) bool {
+	if c.Model == nil {
+		return false
+	}
+	for _, step := range c.Steps {
+		path := step.Request.Path
+		if strings.HasPrefix(path, "/card") || strings.HasSuffix(path, "/word") {
+			return true
+		}
+	}
+	return false
+}
+
+var (
+	openWordNet sync.Once
+	wordNet     *wordnet.DB
+	wordNetErr  error
+)
+
+// senses opens WordNet once for every case that needs it.
+func senses(t *testing.T) dictionary.Senses {
+	dir := wordnettest.Dir(t)
+	openWordNet.Do(func() { wordNet, wordNetErr = wordnet.Open(dir) })
+	if wordNetErr != nil {
+		t.Fatalf("opening WordNet: %v", wordNetErr)
+	}
+	return wordNet
 }
 
 func playCase(t *testing.T, c contractCase) {
@@ -143,9 +154,28 @@ func playCase(t *testing.T, c contractCase) {
 		t.Setenv(name, value)
 	}
 
+	model := newFakeModel(t, c)
+	var words *dictionary.Service
+	if usesDictionary(c) {
+		words = dictionary.New(senses(t))
+		words.PronounceFrom(dictionary.FreeDictionaryURL, &http.Client{Transport: model})
+	}
+
 	// A fresh app per case, so later steps see only this case's earlier ones.
-	server := httptest.NewServer(app.New(app.Config{WebOrigin: os.Getenv("WEB_ORIGIN")}))
+	server := httptest.NewServer(app.New(app.Config{
+		WebOrigin:  os.Getenv("WEB_ORIGIN"),
+		Model:      &llm.Client{HTTP: &http.Client{Transport: model}, Getenv: model.env},
+		Dictionary: words,
+	}))
 	defer server.Close()
+	defer func() {
+		if len(model.unanswered) > 0 {
+			t.Errorf("calls no stub answered: %v", model.unanswered)
+		}
+		if left := model.leftover(); len(left) > 0 {
+			t.Errorf("stubs nothing asked for: %v", left)
+		}
+	}()
 
 	// What each step answered, before normalising: where a later step finds
 	// an id it has to send back.

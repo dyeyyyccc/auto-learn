@@ -5,7 +5,7 @@ Four records, all written by tests in `apps/api` and replayed by the Go port.
 ## The HTTP surface
 
 `fixtures.json` is every answer the API gives, recorded from the running app
-with the model SDK stubbed: 42 cases (113 requests) covering all the routes, their refusals,
+with the model SDK stubbed: 45 cases (128 requests) covering all the routes, their refusals,
 the two NDJSON streams, CORS, the body limit, the rate limiter and the sign-in
 lock.
 
@@ -18,10 +18,29 @@ It exists so that the Go port in `apps/api-go` can be held to the Hono API in
   change:
 
   ```bash
-  UPDATE_CONTRACT=1 pnpm --filter api test:jest contract
+  UPDATE_CONTRACT=1 pnpm --filter api test:jest contract.spec
   ```
 
+  Name the spec, as above. `contract` alone matches the whole directory and
+  re-records the other files too.
+
 - **`apps/api-go`** replays the same file against itself with `go test ./...`.
+
+The model answers are stubbed per SDK function (`generateObject`,
+`streamObject`, and so on), because that is where the TypeScript recorder cuts
+in. The Go replay has no SDK, so it puts each stub on the wire instead: its
+model client runs for real against a fake provider that recognises each
+request and answers it from the same queues in the provider's own format.
+Two things follow for whoever writes a case:
+
+- The `partials` of a streamed stub must each be the finished object cut
+  short, as a real stream's are. The Go replay sends the object as text and
+  cannot produce anything else.
+- Stubbed speech must be bytes that begin like the audio type they claim. The
+  Go service names the type from the bytes, as the real SDK does.
+
+A case may also carry `pronunciation`: what the Free Dictionary answers. With
+none, it is unreachable for that case.
 
 ## The shared logic
 
@@ -36,7 +55,7 @@ lesson units.
 
 - **Inputs** are in `apps/api/src/contract/shared-cases.ts`.
 - **`apps/api/src/contract/shared.spec.ts`** records and checks it, with the
-  same `UPDATE_CONTRACT=1` switch.
+  same `UPDATE_CONTRACT=1` switch (`test:jest shared.spec`).
 - **`apps/api-go`** replays it in `internal/text`, `internal/schema` and
   `internal/lesson`.
 
@@ -48,7 +67,7 @@ there), and what it reads out of 19 Free Dictionary pronunciation payloads.
 
 - **Inputs** are in `apps/api/src/contract/dictionary-cases.ts`.
 - **`apps/api/src/contract/dictionary.spec.ts`** records and checks it, with
-  the same `UPDATE_CONTRACT=1` switch.
+  the same `UPDATE_CONTRACT=1` switch (`test:jest dictionary.spec`).
 - **`apps/api-go`** replays it in `internal/wordnet` and `internal/dictionary`.
 
 The words are chosen to avoid one thing. `wordpos` reads WordNet's four files

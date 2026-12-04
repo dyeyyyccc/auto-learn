@@ -225,6 +225,15 @@ async function play(spec: CaseSpec) {
     JSON.parse(JSON.stringify(spec.model ?? {})) as ModelStubs,
   );
 
+  // The only thing the app fetches for itself is a pronunciation; the model
+  // SDKs are mocked whole.
+  const realFetch = global.fetch;
+  // eslint-disable-next-line @typescript-eslint/require-await
+  global.fetch = async () => {
+    if (spec.pronunciation === undefined) throw new TypeError('fetch failed');
+    return Response.json(spec.pronunciation);
+  };
+
   const server = createAdaptorServer({ fetch: createApp().fetch }) as Server;
   await new Promise<void>((done) => server.listen(0, done));
 
@@ -276,6 +285,7 @@ async function play(spec: CaseSpec) {
     return { ...spec, steps };
   } finally {
     await new Promise((done) => server.close(done));
+    global.fetch = realFetch;
     for (const name of ENV) delete process.env[name];
   }
 }

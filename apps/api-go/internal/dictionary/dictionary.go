@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/cache"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/text"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/wordnet"
 )
@@ -57,9 +58,9 @@ type Service struct {
 	client *http.Client
 	url    string
 
-	entries *cache[*wordnet.Entry]
+	entries *cache.Cache[*wordnet.Entry]
 	// Separate, because it is filled from a different source that may not answer.
-	sounds *cache[Pronunciation]
+	sounds *cache.Cache[Pronunciation]
 }
 
 // New returns a service reading senses from the given database. A nil
@@ -69,8 +70,8 @@ func New(senses Senses) *Service {
 		senses:  senses,
 		client:  http.DefaultClient,
 		url:     FreeDictionaryURL,
-		entries: newCache[*wordnet.Entry](cacheSize, cacheFor),
-		sounds:  newCache[Pronunciation](cacheSize, cacheFor),
+		entries: cache.New[*wordnet.Entry](cacheSize, cacheFor),
+		sounds:  cache.New[Pronunciation](cacheSize, cacheFor),
 	}
 }
 
@@ -83,7 +84,7 @@ func (s *Service) PronounceFrom(url string, client *http.Client) {
 func (s *Service) Lookup(word string) Retrieval {
 	key := text.Lower(word)
 
-	if entry, ok := s.entries.get(key); ok {
+	if entry, ok := s.entries.Get(key); ok {
 		return retrieval(entry)
 	}
 
@@ -99,7 +100,7 @@ func (s *Service) Lookup(word string) Retrieval {
 		return Retrieval{Status: Unavailable}
 	}
 
-	s.entries.set(key, entry)
+	s.entries.Set(key, entry)
 	return retrieval(entry)
 }
 
@@ -118,7 +119,7 @@ func retrieval(entry *wordnet.Entry) Retrieval {
 func (s *Service) Pronunciation(ctx context.Context, word string) Pronunciation {
 	key := text.Lower(word)
 
-	if heard, ok := s.sounds.get(key); ok {
+	if heard, ok := s.sounds.Get(key); ok {
 		return heard
 	}
 
@@ -127,7 +128,7 @@ func (s *Service) Pronunciation(ctx context.Context, word string) Pronunciation 
 		log.Printf("[DictionaryService] no pronunciation for %q: %v", key, err)
 	}
 	if keep {
-		s.sounds.set(key, heard)
+		s.sounds.Set(key, heard)
 	}
 	return heard
 }

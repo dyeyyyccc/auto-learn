@@ -1,11 +1,13 @@
 # api-go
 
-The API, being ported from TypeScript (`apps/api`, Hono) to Go. It runs beside
-the Hono API until it answers every request the same way; `apps/api` is what
-serves until then.
+The API, ported from TypeScript (`apps/api`, Hono) to Go. Every route is here
+and answers the recorded contract the same way. `apps/api` is still what
+serves: the evals have not been run against this service yet, and nothing has
+been switched over.
 
 ```bash
-go run ./cmd/api      # http://localhost:3001, or $PORT
+go run ./cmd/wordnet-fetch   # once: the dictionary's files, 27 MB
+go run ./cmd/api             # http://localhost:3001, or $PORT
 go test ./...
 ```
 
@@ -18,9 +20,9 @@ Four recorded files at the repository root, all written by tests in
 
 - `contract/fixtures.json` is every answer the Hono API gives over HTTP, with
   the model SDK stubbed. `internal/app/contract_test.go` replays it against
-  this service and compares status, headers and body. A case runs once every
-  route it touches is ported; the rest are skipped by name, so
-  `go test ./internal/app -v` is the list of what remains.
+  this service and compares status, headers and body, for all 45 cases. The
+  model client is not stubbed out: it runs against a fake provider that
+  answers each request from the case's stubs, in the provider's own format.
 - `contract/shared.json` is what the logic shared with the web app answers:
   sentence splitting, span location, request validation, the lesson units.
   This service has its own copy of that logic, and `internal/text`,
@@ -37,8 +39,15 @@ Four recorded files at the repository root, all written by tests in
 
 | Package | What it does |
 | --- | --- |
-| `cmd/api` | The server: port, graceful shutdown. |
-| `internal/app` | Route wiring, and the contract test. |
+| `cmd/api` | The server: port, graceful shutdown, and what it opens at boot. |
+| `internal/app` | Route wiring, the upload handling for `/dictate`, and the contract test. |
+| `internal/propose` | Reviews a paste: applies silent fixes, locates every edit, opens the session, and withholds what the gate holds. Also the streaming preview. |
+| `internal/card` | Opens a gate: a dictionary-grounded card or a one-line note, whole or streamed. |
+| `internal/converse` | The speaking partner: a reply and a review of each turn, and a checked word to try. |
+| `internal/feedback` | The daily lesson: a verdict on an answer with a gated rewrite, and the lesson's word. |
+| `internal/speech` | A word or a reply, out loud. |
+| `internal/dictate` | A recording, transcribed. |
+| `internal/cache` | Recently used values, kept for a fixed time, bounded by count or by size. |
 | `internal/httpx` | Error shapes, JSON, CORS, the body limit, the NDJSON writer. |
 | `internal/text` | Sentence splitting, span location and which word a change teaches, answering as the web app's JavaScript does. |
 | `internal/schema` | The shape of every request, and the refusals for bodies that do not fit. |
@@ -53,38 +62,38 @@ Four recorded files at the repository root, all written by tests in
 | `internal/telemetry` | The in-memory counters behind `/telemetry`. |
 | `internal/partialjson` | Reads JSON that has not finished arriving. |
 | `internal/llm` | The model calls: prompts, answer schemas, retries and deadlines, for structured answers (whole or streamed), plain text, speech and transcription. OpenAI, ElevenLabs, and Ollama or VoiceStudio when configured. |
-| `internal/propose` | The streaming preview: what is safe to send while the model is still writing. |
 
 ## Status
 
-Ported: `/health`, `/telemetry`, `/me`, 404s, CORS and the body limit, which
-is 11 of the 42 contract cases.
-
-Built and unit-tested, waiting for the routes that use them: the sign-in lock,
-the per-route rate limits and the session stores. Their contract cases go
-through model routes, so they stay skipped until those land.
+Every route is ported, and all 45 contract cases pass.
 
 Sessions are stored as the same JSON under the same Redis key as the
 TypeScript API, so while both run either can open a gate the other wrote.
 `REDIS_URL` selects Redis; without it sessions are in memory.
 
-`internal/partialjson`, `internal/llm` and `internal/propose` are the part of
-the port with no library to lean on, built first to find out whether it works.
-Given the model's answer from the contract as a raw provider stream, cut at
-any chunk size, they produce the same preview lines the Hono API sent.
+Not checked yet:
 
-Not checked yet: the model client against a live provider. Its requests are
-held to what the TypeScript API's SDK sends, and its answers to what that SDK
-reads, but the answers themselves are written from the providers' documented
-formats, not captured from them.
+- The model client against a live provider. Its requests are held to what the
+  TypeScript API's SDK sends, and its answers to what that SDK reads, but the
+  answers themselves are written from the providers' documented formats, not
+  captured from them.
+- The evals. They have only ever been run against the TypeScript API.
 
-The dictionary is built and tested but not behind a route yet; `/card` will
-use it, and `cmd/api` does not open WordNet until then.
+Still to do: run the evals against this service and compare with
+`evals/results/baseline.json`, then switch the deploy over.
 
-The model client is built and tested the same way: it makes every call the
-services will need, but no route uses it yet.
+## Where the routes differ from the TypeScript API
 
-Still to port: the services, and the routes in front of them.
+Three places, all deliberate:
+
+- A streamed route whose model call is refused on every attempt sends an
+  `error` line. The TypeScript API's SDK leaves that stream open with nothing
+  on it.
+- When the speaking partner's reply fails, this service still waits for the
+  review of the same turn before answering 502, where the TypeScript API
+  answers at once and lets the review finish unseen. The answer is the same.
+- A gate whose stored reason is empty gets the default note. The TypeScript
+  API would show the empty string.
 
 ## Where Go and JavaScript differ
 

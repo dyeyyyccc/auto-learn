@@ -238,28 +238,3 @@ func TestPronunciationGivesUpOnASlowAnswer(t *testing.T) {
 		t.Errorf("waited %s", waited)
 	}
 }
-
-func TestCacheForgetsTheLeastRecentlyUsedAndTheExpired(t *testing.T) {
-	now := time.Unix(0, 0)
-	c := newCache[int](2, time.Hour)
-	c.now = func() time.Time { return now }
-
-	c.set("a", 1)
-	c.set("b", 2)
-	c.get("a")
-	c.set("c", 3)
-	if _, ok := c.get("b"); ok {
-		t.Error("the least recently used entry survived")
-	}
-	if v, ok := c.get("a"); !ok || v != 1 {
-		t.Error("a recently used entry was dropped")
-	}
-
-	now = now.Add(time.Hour)
-	if _, ok := c.get("a"); ok {
-		t.Error("an entry outlived its hour")
-	}
-	if len(c.entries) != 1 || c.order.Len() != 1 {
-		t.Errorf("%d entries left, %d in order", len(c.entries), c.order.Len())
-	}
-}

@@ -1,16 +1,20 @@
 package app_test
 
 import (
+	"bytes"
+	"io"
+	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
+	"net/textproto"
+	"strings"
 	"testing"
 
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/app"
 	"github.com/JohnCarl-30/auto-learn/apps/api-go/internal/ratelimit"
 )
 
-// The limiter has its own tests; this is about the wiring. The contract's
-// rate-limit case goes through a route that is not ported yet.
+// The limiter has its own tests; this is about the wiring.
 func TestTheDefaultLimitIsAttachedAndTheHealthCheckIsExempt(t *testing.T) {
 	api := app.New(app.Config{})
 	get := func(path string) int {
@@ -42,5 +46,31 @@ func TestTheDefaultLimitIsAttachedAndTheHealthCheckIsExempt(t *testing.T) {
 	app.New(app.Config{}).ServeHTTP(other, httptest.NewRequest(http.MethodGet, "/telemetry", nil))
 	if other.Code != http.StatusOK {
 		t.Errorf("a new app inherited another's counters: %d", other.Code)
+	}
+}
+
+// A recording sent without a declared length cannot be refused up front. It
+// is cut off at the limit as it is read, and answered the same way.
+func TestAnOverlongRecordingOfUndeclaredLengthIsRefused(t *testing.T) {
+	var upload bytes.Buffer
+	form := multipart.NewWriter(&upload)
+	header := textproto.MIMEHeader{}
+	header.Set("Content-Disposition", `form-data; name="audio"; filename="recording.webm"`)
+	header.Set("Content-Type", "audio/webm;codecs=opus")
+	part, _ := form.CreatePart(header)
+	_, _ = part.Write(make([]byte, 4*1024*1024))
+	_ = form.Close()
+
+	// Wrapped so the length is unknown, as a chunked upload's is.
+	request := httptest.NewRequest(http.MethodPost, "/dictate", io.MultiReader(&upload))
+	request.Header.Set("Content-Type", form.FormDataContentType())
+	recorder := httptest.NewRecorder()
+	app.New(app.Config{}).ServeHTTP(recorder, request)
+
+	if recorder.Code != http.StatusRequestEntityTooLarge {
+		t.Errorf("status %d, want 413", recorder.Code)
+	}
+	if !strings.Contains(recorder.Body.String(), "recording_too_long") {
+		t.Errorf("body %s", recorder.Body)
 	}
 }

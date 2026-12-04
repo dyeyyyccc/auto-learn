@@ -1,7 +1,3 @@
-// Package propose turns a model's edits into what a reader may see.
-//
-// So far it holds the streaming preview: the part of /propose/stream that
-// decides, while the model is still writing, what is safe to send.
 package propose
 
 import "slices"

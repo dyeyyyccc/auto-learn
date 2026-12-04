@@ -25,8 +25,9 @@ func main() {
 	server := &http.Server{
 		Addr: ":" + port,
 		Handler: app.New(app.Config{
-			WebOrigin: os.Getenv("WEB_ORIGIN"),
-			Sessions:  sessionStore(),
+			WebOrigin:  os.Getenv("WEB_ORIGIN"),
+			Sessions:   sessionStore(),
+			Dictionary: words(),
 		}),
 		// Bounds how long a client may take to send its headers. There is no
 		// write timeout on purpose: the streamed routes stay open for as long

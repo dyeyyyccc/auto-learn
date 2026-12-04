@@ -44,6 +44,15 @@ func byteOffset(s string, units int) int {
 	return len(s)
 }
 
+// Slice is s.slice(start, end) in JavaScript string offsets.
+func Slice(s string, start, end int) string {
+	from, to := byteOffset(s, start), byteOffset(s, end)
+	if to < from {
+		return ""
+	}
+	return s[from:to]
+}
+
 // IsSpace reports whether r is whitespace to JavaScript: what \s matches and
 // what trim removes. It differs from unicode.IsSpace in two characters: the
 // byte-order mark is whitespace here, and U+0085 is not.
