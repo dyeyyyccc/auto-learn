@@ -1,9 +1,10 @@
 // Package llm talks to the model providers.
 //
-// So far it holds the part of the port that had no library to lean on: reading
-// a structured answer while the model is still writing it. The request side
-// (prompts, schemas, retries, the other four kinds of call) arrives with the
-// services that use it.
+// The TypeScript API reaches them through an SDK. There is none here: this
+// package writes each request and reads each answer itself, for the three
+// providers the API uses (OpenAI, ElevenLabs, and anything local that speaks
+// OpenAI's API), and it carries the prompts, the answer schemas and the
+// failure policy that go with each call.
 package llm
 
 import (
@@ -32,11 +33,12 @@ type Usage struct {
 // strings may be fragments, so anything built from them has to decide for
 // itself what is safe to use. Decode is the only place the answer is trusted.
 type ObjectStream struct {
-	body  io.ReadCloser
-	text  strings.Builder
-	usage *Usage
-	err   error
-	read  bool
+	body   io.ReadCloser
+	schema *Schema
+	text   strings.Builder
+	usage  *Usage
+	err    error
+	read   bool
 }
 
 // ReadObjectStream reads a streamed answer from a provider's response body.
@@ -97,21 +99,26 @@ func (s *ObjectStream) Partials() iter.Seq[any] {
 	}
 }
 
-// Decode reads the finished document into v, strictly. It reads the stream to
-// its end first if Partials did not.
+// Decode reads the finished document into v, checked against the call's
+// schema. It reads the stream to its end first if Partials did not.
 func (s *ObjectStream) Decode(v any) error {
 	for range s.Partials() {
 	}
 	if s.err != nil {
 		return s.err
 	}
-	if s.text.Len() == 0 {
-		return errors.New("the model answered with nothing")
-	}
-	if err := json.Unmarshal([]byte(s.text.String()), v); err != nil {
-		return fmt.Errorf("the model's answer is not the JSON asked for: %w", err)
-	}
-	return nil
+	return s.schema.decode(s.text.String(), v)
+}
+
+// cancelOnClose releases a call's deadline when its stream is done with.
+type cancelOnClose struct {
+	io.ReadCloser
+	cancel func()
+}
+
+func (c *cancelOnClose) Close() error {
+	defer c.cancel()
+	return c.ReadCloser.Close()
 }
 
 // Usage is what the call cost, or nil when the provider did not say. Known
@@ -171,7 +178,11 @@ func (s *ObjectStream) event(data string) (delta string, err error) {
 		return "", errors.New("the model refused to answer")
 	case "error":
 		return "", fmt.Errorf("the model failed mid-answer: %s", event.Message)
-	case "response.failed", "response.incomplete":
+	case "response.incomplete":
+		// Cut off, usually by the output cap. Whatever arrived is judged like
+		// any other answer: half a document will not parse.
+		return "", nil
+	case "response.failed":
 		reason := event.Type
 		if event.Response != nil && event.Response.Error != nil {
 			reason = event.Response.Error.Message

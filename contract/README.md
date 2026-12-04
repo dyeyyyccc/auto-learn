@@ -1,6 +1,6 @@
 # The API's contract
 
-Three records, all written by tests in `apps/api` and replayed by the Go port.
+Four records, all written by tests in `apps/api` and replayed by the Go port.
 
 ## The HTTP surface
 
@@ -55,7 +55,35 @@ The words are chosen to avoid one thing. `wordpos` reads WordNet's four files
 at once and lists a word's parts of speech in the order the reads finish. For
 about 3,100 words two files need the same number of reads, the order is a race,
 and the TypeScript API does not always number those words' senses the same way
-twice. None of them is in the record.
+twice. None of them is in the record. On a busy machine the race can go the
+other way for any word with two parts of speech, so the spec asks again a few
+times before it calls a lookup different.
+
+## The model calls
+
+`model.json` is the fourth record, and the only one written by vitest, because
+it needs the real model SDK. With `fetch` replaced, each of 89 calls is made
+the way the services make it, and the record holds the HTTP requests that came
+out (address, key header, body or form), the waits between attempts, and what
+the SDK made of each canned answer: the object, text, audio or transcript, or
+that the call failed. It also holds every prompt, built from enough inputs to
+pin each branch.
+
+- **Calls** are in `apps/api/src/contract/model-cases.ts`.
+- **`apps/api/src/contract/model.test.ts`** records and checks it:
+
+  ```bash
+  UPDATE_CONTRACT=1 pnpm --filter api test:vitest model
+  ```
+
+- **`apps/api-go`** has no SDK. `internal/llm` writes the same requests and
+  reads the same answers itself, and replays this file to prove it.
+
+One result in the record is `hung` rather than failed. When the provider
+refuses a streamed request on every attempt, the SDK ends the stream of
+partial objects quietly and never settles the final one, so the TypeScript
+`/propose/stream` and `/card/stream` wait on it without sending an error line.
+The Go client reports that call as failed.
 
 ## Reading a case
 
