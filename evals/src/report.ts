@@ -71,7 +71,7 @@ export function printReport(
   const cases = new Set(run.runs.map((r) => r.caseId)).size;
   const regressions: Regression[] = [];
 
-  const heading = `${run.suite} · ${run.model} · ${cases} cases x ${run.repeat}${run.judged ? '' : ' · judge off'}`;
+  const heading = `${run.suite} · ${run.model} · ${cases} cases x ${run.repeat}${run.judged ? '' : ' · judge off'}${run.target ? ` · via ${run.target}` : ''}`;
   process.stdout.write(`\n${heading}\n${dim('-'.repeat(heading.length))}\n`);
 
   const width = Math.max(...summaries.map((s) => s.scorer.length), 20);

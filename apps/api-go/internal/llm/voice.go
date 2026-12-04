@@ -171,7 +171,7 @@ func (c *Client) Transcribe(ctx context.Context, audio []byte) (Transcript, erro
 		if key == "" {
 			return Transcript{}, errors.New("OPENAI_API_KEY is not set")
 		}
-		r = request{url: openAIURL + "/audio/transcriptions", header: http.Header{"Authorization": {"Bearer " + key}}}
+		r = request{url: c.openAIURL() + "/audio/transcriptions", header: http.Header{"Authorization": {"Bearer " + key}}}
 		fields = []formField{
 			{name: "model", value: OpenAITranscribeModel},
 			file,

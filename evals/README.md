@@ -19,6 +19,7 @@ pnpm eval --repeat=3          # three runs per case; the spread is the flakiness
 pnpm eval --list              # cases and scorers, calls nothing, spends nothing
 pnpm eval --update-baseline   # run again, then record it as the new normal
 pnpm eval --update-baseline --from-last   # record the run already on disk, calling nothing
+pnpm eval --target=http://localhost:3002  # score another implementation's calls
 ```
 
 `OPENAI_API_KEY` comes from `apps/api/.env` if it is not already in the
@@ -39,6 +40,38 @@ The one thing it does not import is the provider instance. `@ai-sdk/openai` is
 ESM-only and `apps/api` is CommonJS, so `llm/config.ts` holds the data and
 `llm/models.ts` holds the `openai()` calls — the same split that forces jest and
 vitest apart in `.claude/skills/testing`.
+
+## Scoring the Go port
+
+Everything above is true of the TypeScript API and says nothing about
+`apps/api-go`, which has its own copy of every prompt and writes its own
+requests with no SDK. `--target` moves the two calls under test to a server
+that makes them its own way and returns what the model wrote:
+
+```
+cd apps/api-go && go run ./cmd/eval-target     # needs OPENAI_API_KEY
+pnpm eval --target=http://localhost:3002
+```
+
+The cases, the scorers, the judge and the baseline are the same; only who
+makes the call changes. The card suite sends the recorded dictionary entry
+along, so a target is scored on the call and not on its dictionary. The
+propose suite scores the target's own sentence split, because that is what its
+model was shown.
+
+The target is not the API. The API withholds a suggestion's wording and drops
+edits it cannot locate, which is exactly the output these suites score, so the
+port has a second small server that makes the same calls and returns them
+whole. It listens on localhost only.
+
+The baseline was recorded from the TypeScript calls, and a model drifts on its
+own. To tell the port from the weather, run both in one sitting and compare
+them with each other as well as with the baseline:
+
+```
+pnpm eval --repeat=3
+pnpm eval --repeat=3 --target=http://localhost:3002
+```
 
 ## What is scored
 

@@ -92,6 +92,15 @@ const (
 	defaultOllamaURL = "http://localhost:11434/v1"
 )
 
+// openAIURL is where OpenAI is called: OPENAI_BASE_URL when set, as the
+// TypeScript API's SDK reads it, for a proxy or a gateway in front of OpenAI.
+func (c *Client) openAIURL() string {
+	if base := strings.TrimRight(c.env("OPENAI_BASE_URL"), "/"); base != "" {
+		return base
+	}
+	return openAIURL
+}
+
 // GenerateObject asks for a structured answer and stores it in out, which
 // must match the call's schema. An answer that is not the shape asked for is
 // an error, and is not asked for again.
@@ -200,7 +209,7 @@ func (c *Client) textRequest(call TextCall, system, prompt string, stream bool) 
 			fields["stream_options"] = map[string]any{"include_usage": true}
 		}
 	} else {
-		url, key = openAIURL+"/responses", c.env("OPENAI_API_KEY")
+		url, key = c.openAIURL()+"/responses", c.env("OPENAI_API_KEY")
 		if key == "" {
 			return request{}, errors.New("OPENAI_API_KEY is not set")
 		}

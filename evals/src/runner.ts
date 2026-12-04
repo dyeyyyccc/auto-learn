@@ -11,7 +11,7 @@ export interface Suite<Case> {
   scorerNames(options: { judge: boolean }): string[];
   run(
     testCase: Case,
-    options: { judge: boolean },
+    options: { judge: boolean; target?: string },
   ): Promise<{ scores: Score[]; spend: Spend; output: unknown }>;
 }
 
@@ -19,6 +19,8 @@ export interface RunOptions {
   repeat: number;
   concurrency: number;
   judge: boolean;
+  /** Make the calls under test through this server instead of directly. */
+  target?: string;
   filter?: string;
   limit?: number;
   onProgress?(done: number, total: number, run: CaseRun): void;
@@ -55,6 +57,7 @@ export async function runSuite<Case>(
       try {
         const { scores, spend, output } = await suite.run(testCase, {
           judge: options.judge,
+          target: options.target,
         });
         const run: CaseRun = {
           caseId,
@@ -98,6 +101,7 @@ export async function runSuite<Case>(
     ranAt: new Date().toISOString(),
     judged: options.judge,
     repeat: options.repeat,
+    ...(options.target ? { target: options.target } : {}),
     runs,
   };
 }

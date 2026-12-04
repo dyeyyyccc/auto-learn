@@ -19,6 +19,8 @@ const USAGE = `pnpm eval [propose|card] [options]
   --repeat=N           run every case N times; the spread is the flakiness (default 1)
   --concurrency=N      cases in flight at once (default 4)
   --no-judge           deterministic scorers only: no judge calls, no judge cost
+  --target=URL         make the calls under test through this server instead of
+                       directly: scores another implementation of the API's calls
   --filter=TEXT        only cases whose id contains TEXT
   --limit=N            only the first N cases, after filtering
   --tolerance=N        pass-rate drop tolerated against the baseline (default 0.05)
@@ -60,6 +62,7 @@ function parseArgs(argv: string[]) {
     tolerance: number('tolerance', 0.05),
     limit: flags.has('limit') ? number('limit', 0) : undefined,
     filter: flags.get('filter'),
+    target: flags.get('target'),
     updateBaseline: flags.has('update-baseline'),
     fromLast: flags.has('from-last'),
   };
@@ -128,8 +131,15 @@ async function main(): Promise<number> {
     return 0;
   }
 
+  if (options.target === 'true' || options.target === '') {
+    process.stderr.write('--target needs an address, e.g. --target=http://localhost:3002\n');
+    return 2;
+  }
+
+  // A target holds its own key. This harness needs one only to judge.
+  const callsModel = !options.target || options.judge;
   if (!process.env.OPENAI_API_KEY) loadApiEnv();
-  if (!process.env.OPENAI_API_KEY) {
+  if (callsModel && !process.env.OPENAI_API_KEY) {
     process.stderr.write(
       'OPENAI_API_KEY is not set, and apps/api/.env did not supply one.\n' +
         'These evals call a real model on purpose — a mocked eval measures the mock.\n',
@@ -149,6 +159,7 @@ async function main(): Promise<number> {
       repeat: options.repeat,
       concurrency: options.concurrency,
       judge: options.judge,
+      target: options.target,
       filter: options.filter,
       limit: options.limit,
       onProgress(done, total, caseRun) {

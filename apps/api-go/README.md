@@ -55,6 +55,7 @@ Four recorded files at the repository root, all written by tests in
 | `internal/wordnet` | Reads a word's senses and synonyms out of the WordNet files on disk. |
 | `internal/dictionary` | The lookup a word card is built on: WordNet senses, and pronunciation from Free Dictionary, each cached for a day. |
 | `cmd/wordnet-fetch` | Downloads the WordNet files. |
+| `cmd/eval-target` | Makes the two model calls the evals score and returns the model's output whole. Local only, never deployed. |
 | `internal/validate` | The checks the schemas are built from, refusing in the words the web app already shows. |
 | `internal/auth` | Who is calling: the token check, and the optional sign-in lock. |
 | `internal/ratelimit` | Per-address request limits. |
@@ -77,10 +78,16 @@ Not checked yet:
   TypeScript API's SDK sends, and its answers to what that SDK reads, but the
   answers themselves are written from the providers' documented formats, not
   captured from them.
-- The evals. They have only ever been run against the TypeScript API.
+- The evals. The way to run them against this service is built and checked
+  against a stand-in provider (`go run ./cmd/eval-target`, then
+  `pnpm eval --target=http://localhost:3002`; see `evals/README.md`), but
+  they have not been run against a real model, which needs a key.
 
-Still to do: run the evals against this service and compare with
-`evals/results/baseline.json`, then switch the deploy over.
+Still to do: that run, compared with `evals/results/baseline.json` and with a
+TypeScript run from the same sitting, then switch the deploy over.
+
+`OPENAI_BASE_URL` moves the OpenAI calls to another address, as it does for
+the TypeScript API's SDK.
 
 ## Where the routes differ from the TypeScript API
 

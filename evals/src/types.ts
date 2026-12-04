@@ -59,6 +59,11 @@ export interface SuiteRun {
   ranAt: string;
   judged: boolean;
   repeat: number;
+  /**
+   * The server that made the calls, when it was not this harness. Absent
+   * means the TypeScript API's own prompts and SDK, called directly.
+   */
+  target?: string;
   runs: CaseRun[];
 }
 

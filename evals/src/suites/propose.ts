@@ -18,6 +18,7 @@ import { judge } from '../judge';
 import { placeEdits, proposeScorers, scorePropose } from '../scorers/propose';
 import type { ProposeSubject } from '../scorers/propose';
 import type { Suite } from '../runner';
+import { proposeViaTarget } from '../target';
 import { booleanScore, ratioScore, type Score } from '../types';
 
 /**
@@ -105,6 +106,40 @@ async function judgeProposal(subject: ProposeSubject) {
   };
 }
 
+async function direct(testCase: ProposeCase) {
+  // Split here, exactly as the service does. If the splitter ever disagrees
+  // with the model's numbering, `verbatim-spans` is what notices.
+  const sentences = splitSentences(testCase.text);
+
+  const { object, usage } = await generateObject({
+    model: openai(PROPOSE_MODEL),
+    schema: ModelProposal,
+    system: proposeSystemPrompt(testCase.known),
+    prompt: proposeUserPrompt(sentences, testCase.option, testCase.known),
+    providerOptions: proposeProviderOptions,
+    maxOutputTokens: PROPOSE_MAX_OUTPUT_TOKENS,
+  });
+  return { sentences, object, usage };
+}
+
+/**
+ * The target splits the text itself, and its split is what gets scored: the
+ * model numbered the sentences it was shown, not the ones this harness would
+ * have shown it.
+ */
+async function viaTarget(target: string, testCase: ProposeCase) {
+  const answer = await proposeViaTarget(target, {
+    text: testCase.text,
+    option: testCase.option,
+    known: testCase.known,
+  });
+  return {
+    sentences: answer.sentences,
+    object: answer.proposal,
+    usage: answer.usage,
+  };
+}
+
 export const proposeSuite: Suite<ProposeCase> = {
   name: 'propose',
   model: PROPOSE_MODEL,
@@ -116,18 +151,9 @@ export const proposeSuite: Suite<ProposeCase> = {
   ],
 
   async run(testCase, options) {
-    // Split here, exactly as the service does. If the splitter ever disagrees
-    // with the model's numbering, `verbatim-spans` is what notices.
-    const sentences = splitSentences(testCase.text);
-
-    const { object, usage } = await generateObject({
-      model: openai(PROPOSE_MODEL),
-      schema: ModelProposal,
-      system: proposeSystemPrompt(testCase.known),
-      prompt: proposeUserPrompt(sentences, testCase.option, testCase.known),
-      providerOptions: proposeProviderOptions,
-      maxOutputTokens: PROPOSE_MAX_OUTPUT_TOKENS,
-    });
+    const { sentences, object, usage } = options.target
+      ? await viaTarget(options.target, testCase)
+      : await direct(testCase);
 
     const subject: ProposeSubject = { testCase, sentences, proposal: object };
     const scores = scorePropose(subject);

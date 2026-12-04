@@ -19,6 +19,7 @@ import { judge } from '../judge';
 import { cardScorers, scoreCard } from '../scorers/card';
 import type { CardSubject } from '../scorers/card';
 import type { Suite } from '../runner';
+import { cardViaTarget } from '../target';
 import { booleanScore, ratioScore, type Score } from '../types';
 
 /**
@@ -128,20 +129,29 @@ export const cardSuite: Suite<CardCase> = {
       );
     }
 
-    const { object, usage } = await generateObject({
-      model: openai(CARD_MODEL),
-      schema: ModelCard,
-      system: CARD_SYSTEM_PROMPT,
-      prompt: cardUserPrompt({
-        word: testCase.word,
-        sentence: testCase.sentence,
-        senses: entry.senses,
-        synonyms: entry.synonyms,
-        reason: testCase.reason,
-      }),
-      providerOptions: cardProviderOptions,
-      maxOutputTokens: CARD_MAX_OUTPUT_TOKENS,
-    });
+    // The recorded entry goes to a target too. A score that moved because a
+    // target read its own dictionary differently would say nothing about the
+    // call, and the dictionary has its own tests.
+    const input = {
+      word: testCase.word,
+      sentence: testCase.sentence,
+      senses: entry.senses,
+      synonyms: entry.synonyms,
+      reason: testCase.reason,
+    };
+    const { object, usage } = options.target
+      ? await cardViaTarget(options.target, input).then((answer) => ({
+          object: answer.card,
+          usage: answer.usage,
+        }))
+      : await generateObject({
+          model: openai(CARD_MODEL),
+          schema: ModelCard,
+          system: CARD_SYSTEM_PROMPT,
+          prompt: cardUserPrompt(input),
+          providerOptions: cardProviderOptions,
+          maxOutputTokens: CARD_MAX_OUTPUT_TOKENS,
+        });
 
     const subject: CardSubject = { testCase, entry, card: object };
     const scores = scoreCard(subject);
