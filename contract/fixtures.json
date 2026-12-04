@@ -1,0 +1,3434 @@
+{
+  "cases": [
+    {
+      "name": "health: answers ok",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/health"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plumbing: an unknown route is a 404",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/nothing-here"
+          },
+          "response": {
+            "status": 404,
+            "headers": {
+              "content-type": "text/plain; charset=UTF-8",
+              "vary": "Origin"
+            },
+            "text": "404 Not Found"
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/health",
+            "json": {}
+          },
+          "response": {
+            "status": 404,
+            "headers": {
+              "content-type": "text/plain; charset=UTF-8",
+              "vary": "Origin"
+            },
+            "text": "404 Not Found"
+          }
+        }
+      ]
+    },
+    {
+      "name": "plumbing: CORS names the web origin on a simple request",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/health",
+            "headers": {
+              "Origin": "http://localhost:3000"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "access-control-allow-origin": "http://localhost:3000",
+              "vary": "Origin"
+            },
+            "json": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/health",
+            "headers": {
+              "Origin": "https://elsewhere.example"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plumbing: CORS answers a preflight",
+      "steps": [
+        {
+          "request": {
+            "method": "OPTIONS",
+            "path": "/propose",
+            "headers": {
+              "Origin": "http://localhost:3000",
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type,authorization"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "access-control-allow-origin": "http://localhost:3000",
+              "access-control-allow-methods": "GET,HEAD,PUT,POST,DELETE,PATCH,QUERY",
+              "access-control-allow-headers": "content-type,authorization",
+              "vary": "Origin, Access-Control-Request-Headers"
+            },
+            "text": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "plumbing: CORS follows WEB_ORIGIN",
+      "env": {
+        "WEB_ORIGIN": "https://auto-learn.example"
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/health",
+            "headers": {
+              "Origin": "https://auto-learn.example"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "access-control-allow-origin": "https://auto-learn.example",
+              "vary": "Origin"
+            },
+            "json": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plumbing: a JSON body over 100 KB is refused",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "filler": 103424
+          },
+          "response": {
+            "status": 413,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "statusCode": 413,
+              "message": "Payload Too Large"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "filler": 92160
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid input: expected string, received undefined"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plumbing: a body that is not JSON is an invalid request",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "raw": {
+              "contentType": "application/json",
+              "body": "{not json"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid input: expected object, received undefined"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose"
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid input: expected object, received undefined"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plumbing: the sixth session word in a minute is rate limited",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse/word",
+            "json": {}
+          },
+          "repeat": 5,
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"office-hours\"|\"seminar\"|\"group-project\"|\"free-talk\"|\"word-drill\""
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse/word",
+            "json": {}
+          },
+          "response": {
+            "status": 429,
+            "headers": {
+              "content-type": "application/json",
+              "retry-after": "60",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "rate_limited",
+              "message": "Too many requests in a short time. Wait a moment, then try again."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse/word",
+            "json": {},
+            "headers": {
+              "X-Forwarded-For": "203.0.113.9, 198.51.100.7"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"office-hours\"|\"seminar\"|\"group-project\"|\"free-talk\"|\"word-drill\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "telemetry: starts at zero",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "telemetry: records each browser event against its own counter",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "suggestion_accepted"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "suggestion_rejected"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "drill_started"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "drill_finished"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "word_recalled"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "word_forgotten"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "word_forgotten"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "said_back_matched"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "said_back_missed"
+            }
+          },
+          "response": {
+            "status": 204,
+            "headers": {
+              "vary": "Origin"
+            },
+            "text": ""
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 1,
+              "rejected": 1,
+              "saidBackMatched": 1,
+              "saidBackMissed": 1,
+              "drillsStarted": 1,
+              "drillsFinished": 1,
+              "wordsRecalled": 1,
+              "wordsForgotten": 2,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "telemetry: rejects an unknown event",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {
+              "event": "made_up"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"suggestion_accepted\"|\"suggestion_rejected\"|\"drill_started\"|\"drill_finished\"|\"word_recalled\"|\"word_forgotten\"|\"said_back_matched\"|\"said_back_missed\""
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/telemetry",
+            "json": {}
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"suggestion_accepted\"|\"suggestion_rejected\"|\"drill_started\"|\"drill_finished\"|\"word_recalled\"|\"word_forgotten\"|\"said_back_matched\"|\"said_back_missed\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "me: answers with the caller the token names",
+      "env": {
+        "API_JWT_SECRET": "the-secret-the-web-app-signs-with"
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "bearer": {
+              "secret": "the-secret-the-web-app-signs-with",
+              "subject": "user-123",
+              "issuer": "auto-learn/web",
+              "audience": "auto-learn/api",
+              "expiresInSeconds": 300
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "id": "user-123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "me: refuses a missing, forged, expired or misaddressed token",
+      "env": {
+        "API_JWT_SECRET": "the-secret-the-web-app-signs-with"
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign in to do that.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "headers": {
+              "Authorization": "Basic abc"
+            }
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign in to do that.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "bearer": {
+              "secret": "a-secret-we-have-never-seen",
+              "subject": "u1",
+              "issuer": "auto-learn/web",
+              "audience": "auto-learn/api",
+              "expiresInSeconds": 300
+            }
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign in again to do that.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "bearer": {
+              "secret": "the-secret-the-web-app-signs-with",
+              "subject": "u1",
+              "issuer": "auto-learn/web",
+              "audience": "auto-learn/api",
+              "expiresInSeconds": -60
+            }
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign in again to do that.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "bearer": {
+              "secret": "the-secret-the-web-app-signs-with",
+              "subject": "u1",
+              "issuer": "auto-learn/web",
+              "audience": "something/else",
+              "expiresInSeconds": 300
+            }
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign in again to do that.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "bearer": {
+              "secret": "the-secret-the-web-app-signs-with",
+              "subject": "u1",
+              "issuer": "someone/else",
+              "audience": "auto-learn/api",
+              "expiresInSeconds": 300
+            }
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign in again to do that.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "bearer": {
+              "secret": "the-secret-the-web-app-signs-with",
+              "subject": "",
+              "issuer": "auto-learn/web",
+              "audience": "auto-learn/api",
+              "expiresInSeconds": 300
+            }
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign in again to do that.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "me: says sign-in is unavailable when the server has no secret",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me",
+            "bearer": {
+              "secret": "the-secret-the-web-app-signs-with",
+              "subject": "u1",
+              "issuer": "auto-learn/web",
+              "audience": "auto-learn/api",
+              "expiresInSeconds": 300
+            }
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "message": "Sign-in is not available right now.",
+              "error": "Unauthorized",
+              "statusCode": 401
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "sign-in lock: refuses every model route unsigned",
+      "env": {
+        "REQUIRE_SIGN_IN": "true",
+        "API_JWT_SECRET": "the-secret-the-web-app-signs-with"
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse/word"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/feedback"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/word"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose/stream"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card/stream"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/speak"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/speak/ubiquitous"
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "sign_in_required",
+              "message": "Sign in to use auto-learn here."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/health"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {},
+            "bearer": {
+              "secret": "the-secret-the-web-app-signs-with",
+              "subject": "u1",
+              "issuer": "auto-learn/web",
+              "audience": "auto-learn/api",
+              "expiresInSeconds": 300
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"office-hours\"|\"seminar\"|\"group-project\"|\"free-talk\"|\"word-drill\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "sign-in lock: stays open for a near-miss value",
+      "env": {
+        "REQUIRE_SIGN_IN": "TRUE",
+        "API_JWT_SECRET": "the-secret-the-web-app-signs-with"
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {}
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"office-hours\"|\"seminar\"|\"group-project\"|\"free-talk\"|\"word-drill\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "propose: refuses what it cannot work with",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {
+              "text": "One here. Two here. Three here. Four here. Five here.",
+              "option": "academic"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "too_many_sentences",
+              "message": "Bring me the one to three sentences you're unsure about — I found 5.",
+              "sentenceCount": 5
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {
+              "text": "   ",
+              "option": "grammar"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "empty_input",
+              "message": "Give me a sentence to work with."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {
+              "text": "A sentence.",
+              "option": "summarize"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"grammar\"|\"natural\"|\"academic\"|\"clearer\""
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {}
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid input: expected string, received undefined"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 1,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "propose: applies silent fixes and withholds what the gate holds",
+      "model": {
+        "generateObject": [
+          {
+            "object": {
+              "sentences": [
+                {
+                  "index": 0,
+                  "edits": [
+                    {
+                      "type": "typo",
+                      "original": "polcy",
+                      "replacement": "policy",
+                      "reason": "Misspelling."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "big",
+                      "replacement": "substantial",
+                      "reason": "More precise."
+                    },
+                    {
+                      "type": "grammar",
+                      "original": "effect on outcome",
+                      "replacement": "effect on outcomes",
+                      "reason": "Plural: several outcomes were measured."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "not in the sentence",
+                      "replacement": "anything",
+                      "reason": "Cannot be located, so it is dropped."
+                    }
+                  ]
+                }
+              ]
+            },
+            "usage": {
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "inputTokenDetails": {
+                "cacheReadTokens": 1000
+              }
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {
+              "text": "The polcy had a big effect on outcome.",
+              "option": "academic"
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "sessionId": "<uuid>",
+              "sentences": [
+                {
+                  "index": 0,
+                  "original": "The polcy had a big effect on outcome.",
+                  "text": "The policy had a big effect on outcome.",
+                  "silentFixes": [
+                    {
+                      "id": "<uuid>",
+                      "type": "typo",
+                      "original": "polcy",
+                      "replacement": "policy",
+                      "start": 4,
+                      "end": 10,
+                      "note": "Misspelling."
+                    }
+                  ],
+                  "gated": [
+                    {
+                      "id": "<uuid>",
+                      "type": "word-choice",
+                      "original": "big",
+                      "start": 17,
+                      "end": 20,
+                      "teaser": "stronger word available"
+                    },
+                    {
+                      "id": "<uuid>",
+                      "type": "grammar",
+                      "original": "effect on outcome",
+                      "start": 21,
+                      "end": 38,
+                      "teaser": "grammar fix available"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 1,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 1,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 1200,
+              "cachedInputTokens": 1000,
+              "outputTokens": 150,
+              "spendUsd": 0.0012,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "propose: reports a model failure as upstream_failed",
+      "model": {
+        "generateObject": [
+          {
+            "error": "down"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {
+              "text": "The polcy had a big effect on outcome.",
+              "option": "academic"
+            }
+          },
+          "response": {
+            "status": 502,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "upstream_failed",
+              "message": "Could not reach the language model."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "propose stream: previews, then closes with the same payload",
+      "model": {
+        "streamObject": [
+          {
+            "partials": [
+              {
+                "sentences": [
+                  {
+                    "index": 0
+                  }
+                ]
+              },
+              {
+                "sentences": [
+                  {
+                    "index": 0,
+                    "edits": [
+                      {
+                        "type": "ty"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "sentences": [
+                  {
+                    "index": 0,
+                    "edits": [
+                      {
+                        "type": "typo",
+                        "original": "polcy",
+                        "replacement": "pol"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "sentences": [
+                  {
+                    "index": 0,
+                    "edits": [
+                      {
+                        "type": "typo",
+                        "original": "polcy",
+                        "replacement": "policy",
+                        "reason": "Mis"
+                      },
+                      {
+                        "type": "word-choice",
+                        "original": "bi"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "sentences": [
+                  {
+                    "index": 0,
+                    "edits": [
+                      {
+                        "type": "typo",
+                        "original": "polcy",
+                        "replacement": "policy",
+                        "reason": "Misspelling."
+                      },
+                      {
+                        "type": "word-choice",
+                        "original": "big",
+                        "replacement": "subst"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "sentences": [
+                  {
+                    "index": 0,
+                    "edits": [
+                      {
+                        "type": "typo",
+                        "original": "polcy",
+                        "replacement": "policy",
+                        "reason": "Misspelling."
+                      },
+                      {
+                        "type": "word-choice",
+                        "original": "big",
+                        "replacement": "substantial",
+                        "reason": "More precise."
+                      },
+                      {
+                        "type": "grammar",
+                        "original": "effect on outcome",
+                        "replacement": "effect on outcomes",
+                        "reason": "Plural: several outcomes were measured."
+                      },
+                      {
+                        "type": "word-choice",
+                        "original": "not in the sentence",
+                        "replacement": "anything",
+                        "reason": "Cannot be located, so it is dropped."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "object": {
+              "sentences": [
+                {
+                  "index": 0,
+                  "edits": [
+                    {
+                      "type": "typo",
+                      "original": "polcy",
+                      "replacement": "policy",
+                      "reason": "Misspelling."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "big",
+                      "replacement": "substantial",
+                      "reason": "More precise."
+                    },
+                    {
+                      "type": "grammar",
+                      "original": "effect on outcome",
+                      "replacement": "effect on outcomes",
+                      "reason": "Plural: several outcomes were measured."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "not in the sentence",
+                      "replacement": "anything",
+                      "reason": "Cannot be located, so it is dropped."
+                    }
+                  ]
+                }
+              ]
+            },
+            "usage": {
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "inputTokenDetails": {
+                "cacheReadTokens": 1000
+              }
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose/stream",
+            "json": {
+              "text": "The polcy had a big effect on outcome.",
+              "option": "academic"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/x-ndjson; charset=utf-8",
+              "cache-control": "no-cache, no-transform",
+              "x-accel-buffering": "no",
+              "vary": "Origin"
+            },
+            "lines": [
+              {
+                "kind": "fix",
+                "sentence": 0,
+                "type": "typo",
+                "original": "polcy",
+                "replacement": "policy"
+              },
+              {
+                "kind": "gate",
+                "sentence": 0,
+                "type": "word-choice",
+                "original": "big",
+                "teaser": "stronger word available"
+              },
+              {
+                "kind": "gate",
+                "sentence": 0,
+                "type": "grammar",
+                "original": "effect on outcome",
+                "teaser": "grammar fix available"
+              },
+              {
+                "kind": "gate",
+                "sentence": 0,
+                "type": "word-choice",
+                "original": "not in the sentence",
+                "teaser": "stronger word available"
+              },
+              {
+                "kind": "done",
+                "response": {
+                  "sessionId": "<uuid>",
+                  "sentences": [
+                    {
+                      "index": 0,
+                      "original": "The polcy had a big effect on outcome.",
+                      "text": "The policy had a big effect on outcome.",
+                      "silentFixes": [
+                        {
+                          "id": "<uuid>",
+                          "type": "typo",
+                          "original": "polcy",
+                          "replacement": "policy",
+                          "start": 4,
+                          "end": 10,
+                          "note": "Misspelling."
+                        }
+                      ],
+                      "gated": [
+                        {
+                          "id": "<uuid>",
+                          "type": "word-choice",
+                          "original": "big",
+                          "start": 17,
+                          "end": 20,
+                          "teaser": "stronger word available"
+                        },
+                        {
+                          "id": "<uuid>",
+                          "type": "grammar",
+                          "original": "effect on outcome",
+                          "start": 21,
+                          "end": 38,
+                          "teaser": "grammar fix available"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 1,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 1,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 1200,
+              "cachedInputTokens": 1000,
+              "outputTokens": 150,
+              "spendUsd": 0.0012,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "propose stream: refuses with a status code, not a stream",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose/stream",
+            "json": {
+              "text": "One. Two. Three. Four.",
+              "option": "grammar"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "too_many_sentences",
+              "message": "Bring me the one to three sentences you're unsure about — I found 4.",
+              "sentenceCount": 4
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose/stream",
+            "json": {
+              "text": " ",
+              "option": "grammar"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "empty_input",
+              "message": "Give me a sentence to work with."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose/stream",
+            "json": {}
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid input: expected string, received undefined"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "propose stream: a model failure travels in the body",
+      "model": {
+        "streamObject": [
+          {
+            "error": "down"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose/stream",
+            "json": {
+              "text": "The polcy had a big effect on outcome.",
+              "option": "academic"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/x-ndjson; charset=utf-8",
+              "cache-control": "no-cache, no-transform",
+              "x-accel-buffering": "no",
+              "vary": "Origin"
+            },
+            "lines": [
+              {
+                "kind": "error",
+                "error": {
+                  "code": "upstream_failed",
+                  "message": "Could not reach the language model."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "card: refuses an unknown session or a malformed request",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "lookup",
+              "sessionId": "does-not-exist",
+              "sentenceIndex": 0,
+              "word": "results"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "session_not_found",
+              "message": "That session has expired."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "suggestion",
+              "sessionId": "does-not-exist",
+              "suggestionId": "nor-this"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "suggestion_not_found",
+              "message": "That suggestion has expired. Submit the sentence again."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "banana"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid discriminator value. Expected 'suggestion' | 'lookup'"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card/stream",
+            "json": {
+              "kind": "banana"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid discriminator value. Expected 'suggestion' | 'lookup'"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card/stream",
+            "json": {
+              "kind": "suggestion",
+              "sessionId": "does-not-exist",
+              "suggestionId": "nor-this"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "suggestion_not_found",
+              "message": "That suggestion has expired. Submit the sentence again."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "card: a grammar gate releases its wording with a note, not a card",
+      "model": {
+        "generateObject": [
+          {
+            "object": {
+              "sentences": [
+                {
+                  "index": 0,
+                  "edits": [
+                    {
+                      "type": "typo",
+                      "original": "polcy",
+                      "replacement": "policy",
+                      "reason": "Misspelling."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "big",
+                      "replacement": "substantial",
+                      "reason": "More precise."
+                    },
+                    {
+                      "type": "grammar",
+                      "original": "effect on outcome",
+                      "replacement": "effect on outcomes",
+                      "reason": "Plural: several outcomes were measured."
+                    },
+                    {
+                      "type": "word-choice",
+                      "original": "not in the sentence",
+                      "replacement": "anything",
+                      "reason": "Cannot be located, so it is dropped."
+                    }
+                  ]
+                }
+              ]
+            },
+            "usage": {
+              "inputTokens": 1200,
+              "outputTokens": 150,
+              "inputTokenDetails": {
+                "cacheReadTokens": 1000
+              }
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/propose",
+            "json": {
+              "text": "The polcy had a big effect on outcome.",
+              "option": "academic"
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "sessionId": "<uuid>",
+              "sentences": [
+                {
+                  "index": 0,
+                  "original": "The polcy had a big effect on outcome.",
+                  "text": "The policy had a big effect on outcome.",
+                  "silentFixes": [
+                    {
+                      "id": "<uuid>",
+                      "type": "typo",
+                      "original": "polcy",
+                      "replacement": "policy",
+                      "start": 4,
+                      "end": 10,
+                      "note": "Misspelling."
+                    }
+                  ],
+                  "gated": [
+                    {
+                      "id": "<uuid>",
+                      "type": "word-choice",
+                      "original": "big",
+                      "start": 17,
+                      "end": 20,
+                      "teaser": "stronger word available"
+                    },
+                    {
+                      "id": "<uuid>",
+                      "type": "grammar",
+                      "original": "effect on outcome",
+                      "start": 21,
+                      "end": 38,
+                      "teaser": "grammar fix available"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "suggestion",
+              "sessionId": "$0.sessionId",
+              "suggestionId": "$0.sentences.0.gated.1.id"
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "kind": "note",
+              "note": {
+                "corrected": "outcomes",
+                "note": "Plural: several outcomes were measured."
+              },
+              "replacement": "effect on outcomes",
+              "alternative": null
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card/stream",
+            "json": {
+              "kind": "suggestion",
+              "sessionId": "$0.sessionId",
+              "suggestionId": "$0.sentences.0.gated.1.id"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/x-ndjson; charset=utf-8",
+              "cache-control": "no-cache, no-transform",
+              "x-accel-buffering": "no",
+              "vary": "Origin"
+            },
+            "lines": [
+              {
+                "kind": "done",
+                "response": {
+                  "kind": "note",
+                  "note": {
+                    "corrected": "outcomes",
+                    "note": "Plural: several outcomes were measured."
+                  },
+                  "replacement": "effect on outcomes",
+                  "alternative": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "suggestion",
+              "sessionId": "$0.sessionId",
+              "suggestionId": "not-a-gate"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "suggestion_not_found",
+              "message": "That suggestion has expired. Submit the sentence again."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/card",
+            "json": {
+              "kind": "lookup",
+              "sessionId": "$0.sessionId",
+              "sentenceIndex": 0,
+              "word": "elsewhere"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "word_not_in_sentence",
+              "message": "That word is not in this sentence."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 1,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 1,
+              "notesOpened": 2,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 1200,
+              "cachedInputTokens": 1000,
+              "outputTokens": 150,
+              "spendUsd": 0.0012,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "converse: answers with a reply and a gated review",
+      "model": {
+        "generateText": [
+          {
+            "text": "Oh no, how many are left?"
+          }
+        ],
+        "generateObject": [
+          {
+            "object": {
+              "sentences": [
+                {
+                  "index": 0,
+                  "edits": [
+                    {
+                      "type": "grammar",
+                      "original": "many exam",
+                      "replacement": "many exams",
+                      "reason": "Plural after \"many\"."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {
+              "scenario": "free-talk",
+              "history": [
+                {
+                  "role": "partner",
+                  "text": "Hey! How has your week been so far?"
+                }
+              ],
+              "utterance": "It was very busy, I have many exam."
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "reply": "Oh no, how many are left?",
+              "review": {
+                "sessionId": "<uuid>",
+                "sentences": [
+                  {
+                    "index": 0,
+                    "original": "It was very busy, I have many exam.",
+                    "text": "It was very busy, I have many exam.",
+                    "silentFixes": [],
+                    "gated": [
+                      {
+                        "id": "<uuid>",
+                        "type": "grammar",
+                        "original": "many exam",
+                        "start": 25,
+                        "end": 34,
+                        "teaser": "grammar fix available"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "skipped": null
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 1,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 1,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "converse: refuses a scenario or a turn it cannot use",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {
+              "scenario": "job-interview",
+              "history": [
+                {
+                  "role": "partner",
+                  "text": "Hey! How has your week been so far?"
+                }
+              ],
+              "utterance": "It was very busy, I have many exam."
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"office-hours\"|\"seminar\"|\"group-project\"|\"free-talk\"|\"word-drill\""
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {
+              "scenario": "free-talk",
+              "history": [
+                {
+                  "role": "partner",
+                  "text": "Hey! How has your week been so far?"
+                }
+              ],
+              "utterance": "  "
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Too small: expected string to have >=1 characters"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {}
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid option: expected one of \"office-hours\"|\"seminar\"|\"group-project\"|\"free-talk\"|\"word-drill\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "converse: answers 502 when the partner fails",
+      "model": {
+        "generateText": [
+          {
+            "error": "down"
+          }
+        ],
+        "generateObject": [
+          {
+            "error": "down"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {
+              "scenario": "free-talk",
+              "history": [
+                {
+                  "role": "partner",
+                  "text": "Hey! How has your week been so far?"
+                }
+              ],
+              "utterance": "It was very busy, I have many exam."
+            }
+          },
+          "response": {
+            "status": 502,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "upstream_failed",
+              "message": "Your partner didn't answer. Try saying that again."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "converse: keeps the reply when only the review fails",
+      "model": {
+        "generateText": [
+          {
+            "text": "Oh no, how many are left?"
+          }
+        ],
+        "generateObject": [
+          {
+            "error": "down"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/converse",
+            "json": {
+              "scenario": "free-talk",
+              "history": [
+                {
+                  "role": "partner",
+                  "text": "Hey! How has your week been so far?"
+                }
+              ],
+              "utterance": "It was very busy, I have many exam."
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "reply": "Oh no, how many are left?",
+              "review": null,
+              "skipped": "unavailable"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 1,
+              "turnsUnreviewed": 1,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lesson feedback: answers with a verdict and a gated rewrite",
+      "model": {
+        "generateObject": [
+          {
+            "object": {
+              "pointFirst": true,
+              "pointFirstNote": "You led with what you built.",
+              "parts": [
+                {
+                  "label": "point",
+                  "quote": "I build bots."
+                }
+              ],
+              "structureNote": "Short and clear.",
+              "wordUse": "unused",
+              "weakestSentence": 1,
+              "fillerNotes": []
+            }
+          },
+          {
+            "object": {
+              "sentences": [
+                {
+                  "index": 0,
+                  "edits": [
+                    {
+                      "type": "word-choice",
+                      "original": "help",
+                      "replacement": "assist",
+                      "reason": "More precise."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/feedback",
+            "json": {
+              "unit": 1,
+              "promptId": "u1-01",
+              "answer": "I build bots. They help shops.",
+              "word": null
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "firstSentence": "I build bots.",
+              "pointFirst": true,
+              "pointFirstNote": "You led with what you built.",
+              "parts": [
+                {
+                  "label": "point",
+                  "quote": "I build bots."
+                }
+              ],
+              "structureNote": "Short and clear.",
+              "wordUse": null,
+              "reviewedText": "They help shops.",
+              "review": {
+                "sessionId": "<uuid>",
+                "sentences": [
+                  {
+                    "index": 0,
+                    "original": "They help shops.",
+                    "text": "They help shops.",
+                    "silentFixes": [],
+                    "gated": [
+                      {
+                        "id": "<uuid>",
+                        "type": "word-choice",
+                        "original": "help",
+                        "start": 5,
+                        "end": 9,
+                        "teaser": "stronger word available"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "fillerNotes": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lesson feedback: refuses a unit, prompt or answer it cannot use",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/feedback",
+            "json": {
+              "unit": 9,
+              "promptId": "u1-01",
+              "answer": "I build bots. They help shops.",
+              "word": null
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Too big: expected number to be <=7"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/feedback",
+            "json": {
+              "unit": 1,
+              "promptId": "u1-99",
+              "answer": "I build bots. They help shops.",
+              "word": null
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_prompt",
+              "message": "That question is not part of this lesson."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/feedback",
+            "json": {
+              "unit": 1,
+              "promptId": "u1-01",
+              "answer": "   ",
+              "word": null
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Too small: expected string to have >=1 characters"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lesson word: refuses a unit the path does not have",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/word",
+            "json": {
+              "unit": 0,
+              "known": []
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Too small: expected number to be >=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lesson word: answers with no word when the model is down",
+      "model": {
+        "generateText": [
+          {
+            "error": "down"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/lesson/word",
+            "json": {
+              "unit": 1,
+              "known": []
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "word": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "speak: returns the audio, cacheable, and synthesises a word once",
+      "env": {
+        "ELEVENLABS_VOICE_ID": "voice-one"
+      },
+      "model": {
+        "generateSpeech": [
+          {
+            "audio": {
+              "base64": "bGlzdGVu",
+              "mediaType": "audio/mpeg"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/speak/ubiquitous"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "cache-control": "public, max-age=86400",
+              "vary": "Origin"
+            },
+            "json": {
+              "word": "ubiquitous",
+              "audio": "bGlzdGVu",
+              "mediaType": "audio/mpeg"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/speak/Ubiquitous"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "cache-control": "public, max-age=86400",
+              "vary": "Origin"
+            },
+            "json": {
+              "word": "ubiquitous",
+              "audio": "bGlzdGVu",
+              "mediaType": "audio/mpeg"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 2,
+              "charactersSpoken": 10,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "speak: does not let the browser keep a failure",
+      "env": {
+        "ELEVENLABS_VOICE_ID": "voice-one"
+      },
+      "model": {
+        "generateSpeech": [
+          {
+            "error": "elevenlabs is down"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/speak/obfuscate"
+          },
+          "response": {
+            "status": 502,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "upstream_failed",
+              "message": "I couldn't say that one out loud just now."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "speak: refuses anything that is not one word, before any call",
+      "env": {
+        "ELEVENLABS_VOICE_ID": "voice-one"
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/speak/read%20this%20whole%20thing"
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Ask for a single word."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/speak/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Too big: expected string to have <=48 characters"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "speak: cannot synthesise without a voice",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/speak/ubiquitous"
+          },
+          "response": {
+            "status": 502,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "upstream_failed",
+              "message": "I can't say words out loud right now."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "speak reply: needs a local voice",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/speak",
+            "json": {
+              "text": "Oh no, how many are left?"
+            }
+          },
+          "response": {
+            "status": 502,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "upstream_failed",
+              "message": "No local voice is configured."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/speak",
+            "json": {}
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "Invalid input: expected string, received undefined"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "speak reply: speaks through the local voice",
+      "env": {
+        "VOICE_STUDIO_URL": "http://localhost:3900/v1"
+      },
+      "model": {
+        "generateSpeech": [
+          {
+            "audio": {
+              "base64": "cmVwbHk=",
+              "mediaType": "audio/mpeg"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/speak",
+            "json": {
+              "text": "Oh no, how many are left?"
+            }
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "audio": "cmVwbHk=",
+              "mediaType": "audio/mpeg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dictate: returns what it heard",
+      "model": {
+        "transcribe": [
+          {
+            "text": " The evidence was substantial. ",
+            "durationInSeconds": 3.14
+          },
+          {
+            "text": "Safari records mp4."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "audio/webm",
+              "bytes": 2048
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "transcript": "The evidence was substantial."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "audio/mp4",
+              "bytes": 2048
+            }
+          },
+          "response": {
+            "status": 201,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "transcript": "Safari records mp4."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 2,
+              "dictationsFailed": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 3.1,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dictate: a silent recording or a failed provider is a counted failure",
+      "model": {
+        "transcribe": [
+          {
+            "text": "   "
+          },
+          {
+            "error": "scribe is down"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "audio/webm",
+              "bytes": 2048
+            }
+          },
+          "response": {
+            "status": 422,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "no_speech_detected",
+              "message": "I didn't hear anything in that recording."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "audio/webm",
+              "bytes": 2048
+            }
+          },
+          "response": {
+            "status": 502,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "upstream_failed",
+              "message": "I couldn't make out that recording. Try again in a moment."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/telemetry"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "proposals": 0,
+              "overflowAttempts": 0,
+              "cardsRequested": 0,
+              "cardsDelivered": 0,
+              "cardsFailed": 0,
+              "editsDropped": 0,
+              "notesOpened": 0,
+              "lookups": 0,
+              "dictations": 0,
+              "dictationsFailed": 2,
+              "accepted": 0,
+              "rejected": 0,
+              "saidBackMatched": 0,
+              "saidBackMissed": 0,
+              "drillsStarted": 0,
+              "drillsFinished": 0,
+              "wordsRecalled": 0,
+              "wordsForgotten": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "outputTokens": 0,
+              "spendUsd": 0,
+              "pronunciations": 0,
+              "charactersSpoken": 0,
+              "secondsTranscribed": 0,
+              "conversationTurns": 0,
+              "turnsUnreviewed": 0,
+              "since": "<timestamp>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dictate: refuses what is not a readable recording, before any call",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "application/pdf",
+              "bytes": 1024
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "That doesn't look like a recording I can read."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "audio/webm",
+              "bytes": 0
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "That doesn't look like a recording I can read."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "value": "not-a-file"
+            }
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "That doesn't look like a recording I can read."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "json": {}
+          },
+          "response": {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "invalid_request",
+              "message": "That doesn't look like a recording I can read."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dictate: says a long recording is too long",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "audio/webm",
+              "bytes": 3146752
+            }
+          },
+          "response": {
+            "status": 413,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "recording_too_long",
+              "message": "That recording is too long. I take up to 60 seconds at a time, or 3 minutes for a lesson answer."
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/dictate",
+            "multipart": {
+              "field": "audio",
+              "filename": "recording.webm",
+              "contentType": "audio/webm",
+              "bytes": 4194304
+            }
+          },
+          "response": {
+            "status": 413,
+            "headers": {
+              "content-type": "application/json",
+              "vary": "Origin"
+            },
+            "json": {
+              "code": "recording_too_long",
+              "message": "That recording is too long. I take up to 60 seconds at a time, or 3 minutes for a lesson answer."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

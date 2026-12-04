@@ -45,7 +45,14 @@ export function createApp() {
       .use(async (c, next) =>
         c.req.path.startsWith('/dictate')
           ? next()
-          : bodyLimit({ maxSize: 100 * 1024 })(c, next),
+          : bodyLimit({
+              maxSize: 100 * 1024,
+              // Answered here: the middleware's default throws Hono's own
+              // exception, which `onError` below does not know and would
+              // report as a 500.
+              onError: (c) =>
+                c.json({ statusCode: 413, message: 'Payload Too Large' }, 413),
+            })(c, next),
       )
       .route('/health', healthRoutes)
       .route('/telemetry', telemetryRoutes(telemetry))
