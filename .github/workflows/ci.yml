@@ -52,6 +52,29 @@ jobs:
       - name: Build
         run: pnpm build
 
+  # The Go port of the API, held to the same recorded contract as apps/api.
+  # See contract/README.md.
+  api-go:
+    name: go · vet · test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api-go
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: apps/api-go/go.mod
+          cache: false # Nothing to cache: the module has no dependencies.
+
+      - name: Format
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+
+      - run: go vet ./...
+
+      - run: go test -race ./...
+
 # Playwright is deliberately absent. Its most valuable tests need
 # OPENAI_API_KEY, so running them per-PR means paying a model provider on
 # every push, and the rest largely restate coverage that belongs in unit
