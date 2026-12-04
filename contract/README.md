@@ -1,7 +1,7 @@
 # The API's HTTP contract
 
 `fixtures.json` is every answer the API gives, recorded from the running app
-with the model SDK stubbed: 45 cases covering all the routes, their refusals,
+with the model SDK stubbed: 42 cases (113 requests) covering all the routes, their refusals,
 the two NDJSON streams, CORS, the body limit, the rate limiter and the sign-in
 lock.
 
