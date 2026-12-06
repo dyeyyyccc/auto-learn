@@ -1,0 +1,53 @@
+# auto-learn
+
+> auto-learn corrects one to three English sentences and teaches the word that fixed them. It is a pnpm monorepo (Node.js 20.3 or newer): a Next.js web app (`apps/web`, port 3000), a Hono API (`apps/api`, port 3001) that calls OpenAI models and reads WordNet from local disk, a shared package of Zod schemas and pure logic (`packages/shared`), and an eval harness (`evals`). The API withholds each teachable replacement (a "gate") until the learner opens its word card. `OPENAI_API_KEY` is the only required setting; Postgres is optional and enables magic-link sign-in, word bank sync and daily lessons.
+
+Full documentation in one file: https://raw.githubusercontent.com/dyeyyyccc/auto-learn/main/README.md
+
+## Getting started
+
+- [Install and quickstart](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#getting-started): requirements, install commands, first run with expected output
+- [Environment variables](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#environment-variables): every variable for the API, web app, tests and evals, with defaults
+
+## How-to guides
+
+- [Signing in](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#signing-in): enable magic-link accounts with a local Postgres
+- [Daily lessons](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#daily-lessons): the `/learn` lesson, XP, streak and review ladder
+- [Practise speaking](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#practise-speaking): the `/talk` speaking partner and its voice options
+- [Run without an OpenAI key](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#run-without-an-openai-key): route text calls to a local Ollama model
+- [Lock the API on a public deploy](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#lock-the-api-on-a-public-deploy): `REQUIRE_SIGN_IN=true`
+- [Deploying](https://github.com/dyeyyyccc/auto-learn/blob/main/docs/deploy.md): API on Render, web app on Vercel, costs, and a free one-person setup
+
+## Explanation
+
+- [The gate](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#the-gate): why the replacement is absent from the `/propose` response
+- [Layout](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#layout): workspaces and how the web app and API split responsibilities
+- [Limits](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#limits): sentence cap, body and recording sizes, session lifetime, rate limits
+- [API internals](https://github.com/dyeyyyccc/auto-learn/blob/main/apps/api/README.md): API modules and the jest/vitest split
+- [Web internals](https://github.com/dyeyyyccc/auto-learn/blob/main/apps/web/README.md): where the review state machine, bank and card live
+
+## Reference
+
+- [API routes](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#api-routes): every API route, its sign-in lock and rate limit
+- [Web routes](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#web-routes): pages and Next.js route handlers
+- [Scripts](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#scripts): root and per-workspace pnpm commands
+- [File paths](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#file-paths): env files, schema, model config, baselines
+- [Model config](https://github.com/dyeyyyccc/auto-learn/blob/main/apps/api/src/llm/config.ts): model ids, prices, output caps, timeouts
+- [Wire contract](https://github.com/dyeyyyccc/auto-learn/blob/main/packages/shared/src/index.ts): Zod schemas shared by the web app and API
+
+## Project
+
+- [Tests](https://github.com/dyeyyyccc/auto-learn/blob/main/README.md#tests): three test runners, selected by filename
+- [Testing skill](https://github.com/dyeyyyccc/auto-learn/blob/main/.claude/skills/testing/SKILL.md): where a new test goes and why
+- [Evals](https://github.com/dyeyyyccc/auto-learn/blob/main/evals/README.md): score the model calls against a committed baseline
+- [Third-party notices](https://github.com/dyeyyyccc/auto-learn/blob/main/NOTICE): WordNet licence
+
+## Commands
+
+- `pnpm dev`: build `packages/shared`, then run the web app on port 3000
+- `pnpm dev:api`: run the API on port 3001 (after `pnpm dev` has built `packages/shared`)
+- `pnpm test`: jest and vitest in every workspace
+- `pnpm typecheck`: TypeScript in every workspace
+- `pnpm eval`: run the model evals against `evals/results/baseline.json` (calls real models)
+- `pnpm --filter web db:migrate`: apply `apps/web/db/schema.sql`
+- `./scripts/deploy.sh`: guided deploy to Render and Vercel
