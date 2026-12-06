@@ -129,7 +129,7 @@ before someone reports it as a bug: a word picked up on a second device has no
 sentence under it, because sentences never leave the browser they were written
 in. The drill falls back to the definition and says why.
 
-The daily lesson at `/learn` (see the README) rides on the same accounts, and
+The daily lesson at `/learn` (see [Daily lessons](../README.md#daily-lessons)) rides on the same accounts, and
 adds two things to a deploy:
 
 - **Re-run the schema.** It adds `review_step` and `review_due_at` to
@@ -146,9 +146,11 @@ adds two things to a deploy:
   the browser's own voice, so it never calls the ElevenLabs-only `/speak`
   unless the browser has no voice at all.
 
-Without `AUTH_RESEND_KEY` the link is written to the runtime log instead of
-emailed. That is a real way to run a demo, and a bad way to run anything with
-users in it — the link is a credential, and a log is not private.
+Without `AUTH_RESEND_KEY` a production build refuses to send the link:
+`apps/web/lib/sign-in-email.ts` throws when `NODE_ENV` is `production`, so
+sign-in fails. Only development (`next dev`) prints the link to the console
+instead. The guard exists because the link is a credential, and a log is not
+private.
 
 ## What to watch
 
