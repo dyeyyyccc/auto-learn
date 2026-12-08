@@ -1,15 +1,14 @@
 # auto-learn
 
-Fix your sentence, and learn the word that fixed it.
+**Fix your sentence, and learn the word that fixed it.**
 
-Paste one to three sentences, choose what you want done to them, and get them
-back corrected. Mechanical slips — a misspelling, a space before a comma — are
-fixed silently and shown in the diff. Anything with something to teach is held
-behind a gate: you see that a better word exists, not what it is. Opening the
-gate gives you a card about that word, and the word goes to your bank.
+auto-learn is a writing tool for university students who write academic English as a second language. You paste one to three sentences and choose what to do with them. You get them back corrected.
 
-It is built for university students writing academic English as a second
-language.
+![The auto-learn Write page: a box for one to three sentences, four modes (grammar, natural, academic, clearer) and sample sentences](docs/screenshots/write-home.png)
+
+Mechanical slips, such as a misspelling or a space before a comma, are fixed silently and shown in the diff. Anything with something to teach is held behind a gate. You see that a better word exists, but not what it is. Open the gate to read a card about that word. The word then goes to your bank.
+
+**Try it:** [run it locally](#quickstart). You need Node.js 20.3 or newer, pnpm, and an `OPENAI_API_KEY`.
 
 ## The gate
 
@@ -26,25 +25,33 @@ So you cannot apply a change you have not been taught. There is no permission
 check to forge and no "was this opened?" bookkeeping to get wrong: the text
 does not exist on the client until the teaching does.
 
-## Running it
+## Quickstart
 
-Node 20.3 or newer, and pnpm.
+You need Node.js 20.3 or newer, and pnpm.
 
 ```bash
+git clone https://github.com/dyeyyyccc/auto-learn.git
+cd auto-learn
 pnpm install
 cp apps/api/.env.example apps/api/.env   # add OPENAI_API_KEY
-pnpm dev
+pnpm dev                                 # the web app
+pnpm dev:api                             # the API, in a second terminal
 ```
 
-The web app is on http://localhost:3000, the API on http://localhost:3001.
+The web app is on http://localhost:3000. The API is on http://localhost:3001.
 
-`OPENAI_API_KEY` is the only one you need. Without `ELEVENLABS_API_KEY`,
-dictation falls back to transcribing with OpenAI; without it and
-`ELEVENLABS_VOICE_ID`, spoken pronunciation of words the dictionary has no
-recording for refuses, and everything else works — the API says which are
-missing at boot. Word senses come from
-WordNet on local disk, so the part that cards are grounded in needs no network
-and no key at all.
+`pnpm dev` starts the web app only. Run `pnpm dev:api` in a second terminal to start the API. Without the API, the web app shows "Can't reach the server."
+
+`OPENAI_API_KEY` is the only key you need. Without `ELEVENLABS_API_KEY`, dictation falls back to transcribing with OpenAI. Without it and `ELEVENLABS_VOICE_ID`, spoken pronunciation of words the dictionary has no recording for refuses. Everything else works. The API says at boot which keys are missing. Word senses come from WordNet on local disk, so the part that cards are grounded in needs no network and no key.
+
+## Usage
+
+1. Open the **Write** page.
+2. Paste one to three sentences, or pick a sample sentence.
+3. Choose a mode: **Fix my grammar**, **Make it natural**, **Make it academic**, or **Make it clearer**.
+4. Read the diff. Open a held suggestion to see its card. The word goes to your bank.
+5. Open **Learn** for a daily lesson. It needs an account. See [Daily lessons](#daily-lessons).
+6. Open **Talk** to say your answers out loud to a speaking partner.
 
 ## Signing in
 
@@ -173,3 +180,7 @@ cannot be set until the web app has a URL.
 Sessions live in memory unless `REDIS_URL` is set, which is correct for a
 checkout and caps the deploy at one instance. `render.yaml` provisions the
 Redis and wires it.
+
+## License
+
+MIT. See [LICENSE](LICENSE). WordNet is covered by its own notice in [NOTICE](NOTICE).
