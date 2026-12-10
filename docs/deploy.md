@@ -68,6 +68,13 @@ Set `NEXT_PUBLIC_API_URL` to the API URL from step 1.
 read at runtime. The API URL has to be known before the web app builds, and
 changing it later means rebuilding — not editing an env var and restarting.
 
+Leave the variable unset and the Vercel build still goes green. The shipped
+JavaScript falls back to `http://localhost:3001`, so a visitor who pastes a
+sentence gets "Can't reach the server. Is the API running on port 3001?" Set
+`NEXT_PUBLIC_API_URL` to the API origin with no trailing slash, for Production,
+then redeploy so the value is compiled in. Confirm the new bundle no longer
+contains `localhost:3001` as the API base.
+
 ## 3. Back to Render
 
 Set `WEB_ORIGIN` to the Vercel URL and let it restart. Until this, the browser's
