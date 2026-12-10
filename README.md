@@ -8,7 +8,7 @@ auto-learn is a writing tool for university students who write academic English 
 
 Mechanical slips, such as a misspelling or a space before a comma, are fixed silently and shown in the diff. Anything with something to teach is held behind a gate. You see that a better word exists, but not what it is. Open the gate to read a card about that word. The word then goes to your bank.
 
-**Try it:** [run it locally](#quickstart). You need Node.js 20.3 or newer, pnpm, and an `OPENAI_API_KEY`.
+**Try it** by [running it locally](#quickstart). You need Node.js 20.3 or newer, pnpm, and an `OPENAI_API_KEY`. That checkout is how you try the app. Hosted pages correct a sentence only after the API in [Deploying](#deploying) is up and the web app is rebuilt against its URL.
 
 ## The gate
 
@@ -175,7 +175,11 @@ Nine stages: it opens each page, says what to click, captures the keys and URLs
 as they appear, and checks that health and CORS actually answer before moving
 on. The order matters more than it looks — `NEXT_PUBLIC_API_URL` is inlined at
 build time, so the API has to exist before the web app builds, and `WEB_ORIGIN`
-cannot be set until the web app has a URL.
+cannot be set until the web app has a URL. A Vercel build that omits
+`NEXT_PUBLIC_API_URL` still succeeds. The browser then calls
+`http://localhost:3001`, and the page says it cannot reach the server. Set the
+variable to the API origin with no trailing slash, then rebuild. Editing it
+afterwards does not change a bundle that already shipped.
 
 Sessions live in memory unless `REDIS_URL` is set, which is correct for a
 checkout and caps the deploy at one instance. `render.yaml` provisions the
